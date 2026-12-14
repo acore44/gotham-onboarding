@@ -1,0 +1,12 @@
+# Libraries downloaded by npm install (Vercel downloads its own copy)
+node_modules/
+
+# Local secrets: never upload these
+.env
+.env*.local
+
+# Created by the Vercel command-line tool
+.vercel/
+
+# Computer clutter
+.DS_Store

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gotham Knights RFC · New players</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Spline+Sans+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#0D1D41;--n9:#07112A;--n6:#142A5C;--n5:#1D3A78;--gold:#FEC526;--mut:#AAB9D6;--ok:#2FAA6A;--warn:#E8920C;--foil:linear-gradient(135deg,#FFE293,#FEC526 35%,#D99E12 70%,#B8810A)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,var(--navy),var(--n9) 60%) fixed;color:#EEF0F4;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.mono{font-family:"Spline Sans Mono",ui-monospace,monospace}
+.pride{height:4px;background:linear-gradient(90deg,#E4453A 0 16.6%,#F08A24 0 33.3%,#FEC526 0 50%,#2FAA6A 0 66.6%,#2F74D0 0 83.3%,#8B46C9 0)}
+header{padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--n6)}
+header b{font-weight:800;letter-spacing:.02em}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:600 14px "Hanken Grotesk",sans-serif;background:transparent;color:#D9E0EF;border:1px solid var(--n5);border-radius:99px;padding:10px 14px;min-height:44px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;font-weight:800;text-transform:uppercase}
+h2{font-size:20px;margin:26px 0 10px;font-weight:800}
+.sub{color:var(--mut);font-size:14px}
+.gold{color:var(--gold)}
+/* holo card */
+.holo{position:relative;overflow:hidden;border-radius:22px;padding:22px;background:var(--foil);color:var(--navy);box-shadow:0 18px 40px #0009;transform:perspective(900px) rotateX(var(--rx,3deg)) rotateY(var(--ry,-5deg));transition:transform .25s;aspect-ratio:1.55/1;display:flex;flex-direction:column;justify-content:space-between}
+.holo::after{content:"";position:absolute;inset:-60%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffffaa 47%,#9fe7ff66 51%,#ffb6e666 54%,transparent 61%);animation:sheen 4.5s infinite linear}
+@keyframes sheen{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
+.holo .num{position:absolute;right:18px;top:8px;font:600 72px "Spline Sans Mono",monospace;opacity:.2}
+.holo .club{font-size:12px;font-weight:800;letter-spacing:.06em}
+.holo .rk{font-size:clamp(40px,7vw,60px);font-weight:800;text-transform:uppercase;line-height:.95}
+.holo .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.hero{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.bar{height:10px;background:var(--n5);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--foil)}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.step{border-radius:12px;padding:9px;background:var(--n6);font-size:12px;color:var(--mut)}
+.step strong{display:block;font-size:14px;color:#fff}
+.step.done{background:var(--foil);color:var(--navy)}.step.done strong{color:var(--navy)}
+.step.now{outline:2px solid var(--gold)}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--n6);border-radius:18px;padding:14px 18px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--n5)}
+.item:first-child{border-top:0}
+.box{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #6680B8;display:grid;place-items:center;font-weight:800;color:var(--navy);cursor:pointer}
+.box.x{background:var(--foil);border-color:var(--gold)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;background:var(--n5);color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.badge{border-radius:14px;padding:12px 10px;background:var(--n6);font-size:13px;text-align:center;line-height:1.25;color:var(--mut)}
+.badge b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.badge.got{background:var(--foil);color:var(--navy)}.badge.got b{color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--n6);border-radius:16px;padding:14px}
+.stat .n{font:600 36px "Spline Sans Mono",monospace;color:var(--gold);line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--n5);text-align:center}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:600}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--n5);color:#fff}
+.chip.k{background:var(--foil);color:var(--navy)}
+.chip.g{background:transparent;border:1px dashed #6680B8;color:var(--mut);font-weight:600}
+.d{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #6680B8}
+.d.y{background:var(--ok);border-color:var(--ok)}.d.p{background:var(--warn);border-color:var(--warn)}
+.scroll{overflow-x:auto}
+.nudge{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--n5);flex-wrap:wrap}
+.nudge:first-child{border-top:0}
+.btn{font:600 15px "Hanken Grotesk",sans-serif;background:var(--foil);color:var(--navy);border:0;border-radius:12px;padding:12px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #6680B8}
+.signin{max-width:440px;margin:10px auto 0;text-align:center}
+.signin .holo{margin:0 auto 26px;max-width:360px;text-align:left}
+.signin .holo .rk{font-size:42px}
+.stack{display:grid;gap:10px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#11151F;border:0;border-radius:12px;padding:12px;min-height:48px;font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer}
+.gdot{width:20px;height:20px;border-radius:50%;background:conic-gradient(#EA4335 0 25%,#FBBC05 0 50%,#34A853 0 75%,#4285F4 0)}
+.holo .crest{position:absolute;right:16px;top:14px;width:clamp(56px,16%,84px);height:auto;opacity:.92;filter:drop-shadow(0 1px 0 #ffffff88) drop-shadow(0 -1px 0 #0D1D4155)}
+.signin .holo .crest{width:64px}
+.tabs{display:flex;gap:6px;margin:26px 0 4px;flex-wrap:wrap}
+.tabs button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--n6);color:#D9E0EF;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--foil);color:var(--navy)}
+.pane{display:none}.pane.on{display:block}
+.track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 0 0}
+.track::before{content:"";position:absolute;left:8.33%;right:8.33%;top:25px;height:4px;background:var(--n5);border-radius:4px}
+.track .fill{position:absolute;left:8.33%;top:25px;height:4px;background:var(--foil);border-radius:4px}
+.node{position:relative;text-align:center;font-size:12px;line-height:1.25;color:var(--mut)}
+.node .dot{width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:var(--n6);border:3px solid var(--n5);display:grid;place-items:center;font-weight:800;color:var(--mut)}
+.node.got .dot{background:var(--foil);border-color:var(--gold);color:var(--navy)}
+.node b{display:block;color:#fff;font-size:13px}
+.node.fin .dot{width:54px;height:54px;margin-top:-6px;border-color:var(--gold);background:var(--navy);box-shadow:0 0 0 4px #FEC52633,0 0 18px #FEC52666}
+.node.fin .dot img{width:30px}
+.node.fin b{color:var(--gold)}
+.ranks{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-top:6px}
+.class{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.mate{background:var(--n6);border-radius:16px;padding:14px;text-align:center}
+.av{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;background:var(--n5);color:#fff}
+.mate.k .av{background:var(--foil);color:var(--navy)}
+.who2{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.lead{background:var(--n6);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.lead .av{margin:0;flex:none;width:46px;height:46px}
+.lead .role{color:var(--gold);font-weight:600;font-size:13px}
+@media(max-width:520px){.node{font-size:10.5px}.node b{font-size:11px}.node .dot{width:34px;height:34px}.track::before,.track .fill{top:21px}.node.fin .dot{width:44px;height:44px}}
+.stars{font-size:15px;letter-spacing:2px}
+.week{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ev{background:var(--n6);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ev .when{font:600 13px "Spline Sans Mono",monospace;color:var(--gold)}
+.ev .counts{font-size:12px;font-weight:600;color:var(--navy);background:var(--foil);border-radius:6px;padding:2px 8px;align-self:flex-start}
+.ev .btn{align-self:flex-start;padding:8px 14px;min-height:40px;font-size:14px}
+.ev .btn.on{background:var(--ok);color:#fff}
+.hint{font-size:13px;color:var(--mut);margin:-4px 0 8px}
+.req{font-size:11px;color:var(--warn);font-weight:600;display:block}
+.opt{margin-left:40px;padding:6px 0;border-top:0}
+.opt .box{width:22px;height:22px;font-size:12px}
+.tag.star{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.seemonth{background:none;border:0;color:var(--gold);font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{font:600 14px "Hanken Grotesk",sans-serif;background:transparent;color:#D9E0EF;border:1px solid var(--n5);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.filters button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.ph{border-top:1px solid var(--n5);padding:4px 0}.ph:first-child{border-top:0}
+.ph summary{cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;list-style:none}
+.ph summary::-webkit-details-marker{display:none}
+.ph summary b::before{content:"▸ ";color:var(--gold)}.ph[open] summary b::before{content:"▾ "}
+.ph .item{border-top:1px solid #1D3A7888}
+.tags{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}.tags .tag{margin-left:0}
+.ty-s{background:#2F74D033;color:#9cc2f5}.ty-l{background:#FEC52626;color:var(--gold)}.ty-kit{background:#F5A9B833;color:#F5A9B8}.ty-k{background:#8B46C933;color:#d3b0f2}.ty-c{background:#2FAA6A33;color:#8fe0b4}.ty-m{background:var(--foil);color:var(--navy)}
+.tag.ms{background:var(--foil);color:var(--navy)}
+.links{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-self:center;justify-content:flex-end}.go{flex:none;justify-content:center;align-self:center;color:var(--gold);font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--gold);border-radius:10px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
+.tip{margin:6px 0 10px 40px;padding:10px 12px;border-radius:12px;background:#FEC5261a;border:1px solid #FEC52655;font-size:14px}.tip b{color:var(--gold);margin-right:4px}
+.mstar{color:var(--gold);font-size:17px}
+.tag.rq{background:#fff;color:var(--navy);font-weight:800}
+.lanes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-bottom:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.lanes span{padding-bottom:5px;border-bottom:2px solid}
+.lanes .any{grid-column:span 4;color:var(--mut);border-color:var(--n5);border-left:2px solid var(--n5);border-right:2px solid var(--n5);border-radius:0 0 6px 6px;border-top:0}
+.lanes .must{color:var(--warn);border-color:var(--warn)}
+.lanes .end{color:var(--gold);border-color:var(--gold)}
+.node.gate .dot{border-color:var(--warn);color:var(--warn);font:600 11px "Spline Sans Mono",monospace;border-style:dashed}
+.node.gate b{color:var(--warn)}
+.node.gate.got .dot{border-style:solid;background:var(--foil);color:var(--navy)}
+.track .seg{position:absolute;top:25px;height:4px;background:var(--foil);z-index:0}
+.node{z-index:1}
+@media(max-width:520px){.track .seg{top:21px}}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- added for the live app ---- */
+[hidden]{display:none!important}
+.form{display:grid;gap:12px;margin-top:18px;text-align:left}
+.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input[type=text],input[type=email],input[type=url],input[type=search],select,textarea{font:16px "Hanken Grotesk",sans-serif;background:var(--n9);color:#fff;border:1px solid #6680B8;border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.check{display:flex!important;gap:10px;align-items:center;font-weight:600}
+.check input{width:22px;height:22px;accent-color:var(--gold)}
+.err{color:#FF9C8F;font-size:14px;font-weight:600;min-height:1em;margin:0}
+.lnk{background:none;border:0;color:var(--gold);font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+a.lnk{display:inline-flex;align-items:center}
+nav .lnk{color:#D9E0EF;padding:10px 4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0 12px}
+.toolbar label{display:grid;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+.toolbar input,.toolbar select{width:auto;min-width:150px}
+.toolbar .btn{margin-left:auto}
+td .sub{font-size:12px}
+.loading{text-align:center;color:var(--mut);padding:60px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#FF9C8F;color:var(--navy);font-weight:700;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px #0008;z-index:10;max-width:90vw}
+.gsi{display:flex;justify-content:center;min-height:44px;margin-top:18px}
+.ed{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--n5);flex-wrap:wrap}
+.ed:first-child{border-top:0}
+.ed .txt{flex:1 1 260px}
+.ed.off .txt>span{color:var(--mut);text-decoration:line-through}
+.ed .mv{display:flex;gap:4px}
+.ed .mv button,.ed .act button{font:600 14px "Hanken Grotesk",sans-serif;background:transparent;color:#fff;border:1px solid #6680B8;border-radius:10px;min-width:44px;min-height:44px;padding:6px 10px;cursor:pointer}
+.ed button:disabled{opacity:.35;cursor:default}
+.ed .act{display:flex;gap:6px}
+.tag.off{background:transparent;border:1px dashed var(--warn);color:var(--warn)}
+dialog{background:var(--n6);color:#EEF0F4;border:1px solid var(--n5);border-radius:18px;padding:20px;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:#020818cc}
+dialog h2{margin-top:0}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+</style></head><body>
+<div class="pride"></div>
+<header><b>GOTHAM KNIGHTS RFC</b><span class="sub">Class of 2027</span><nav id="nav" aria-label="Account"></nav></header>
+<main>
+
+<div class="loading" id="loading" role="status">Loading…</div>
+
+<!-- Player sign-up -->
+<section class="view" id="start"><div class="signin">
+ <div class="holo"><img class="crest" src="crest.png" alt="Gotham Knights crest"><span class="club">GOTHAM KNIGHTS RFC</span><div><div class="sub" style="color:var(--navy);font-weight:600">Your card is waiting</div><div class="rk">Squire</div></div><div class="meta"><span>Class of 2027</span><span>All bodies, all levels</span></div></div>
+ <h1 style="font-size:34px">Welcome to <span class="gold">the pack.</span></h1>
+ <p class="sub" style="font-size:16px">Start your path from first practice to first match.</p>
+ <form class="form" id="codeForm" novalidate>
+  <label>Class code<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+  <p class="err" id="codeErr" role="alert"></p>
+  <button class="btn" type="submit">Continue</button>
+  <p class="note" style="margin:0">Your coach or captain will give you the class code.</p>
+ </form>
+ <form class="form" id="meForm" hidden novalidate>
+  <label>Your name<input type="text" id="name" autocomplete="name" maxlength="80" required></label>
+  <label>Your email<input type="email" id="email" autocomplete="email" required></label>
+  <p class="err" id="meErr" role="alert"></p>
+  <button class="btn" type="submit">Start my path</button>
+  <p class="note" style="margin:0">Already signed up on another phone? Use the same email and your ticks will be there. This phone will remember you.</p>
+ </form>
+ <p class="note">Coach, captain or board member? <a class="lnk" href="#leaders">Leader sign-in</a></p>
+</div></section>
+
+<!-- Player view -->
+<section class="view" id="player">
+ <div class="hero">
+  <div class="holo" id="card" tabindex="0"><img class="crest" src="crest.png" alt="Gotham Knights crest"><span class="club">GOTHAM KNIGHTS RFC · CLASS OF 2027</span><div><div style="font-weight:600" id="cardName"></div><div class="rk" id="rk">Squire</div></div><div class="meta"><span class="mono" id="pct1"></span><span>Class of 2027</span></div></div>
+  <div><h1 id="head">Squire today. <span class="gold">Knight at your first match.</span></h1>
+   <div class="bar"><i id="bar" style="width:0%"></i></div><div class="ranks"><span id="pct2"></span><span class="gold">Knight</span></div></div>
+ </div>
+ <h2>Your road to the first match</h2>
+ <p class="hint">This is the recommended order, but you can finish them in any order. Each stop lights up when it's done. Save getting CIPP'd for last, right before your first match. In your to-dos, milestones are marked with a <span class="mstar">★</span>.</p>
+ <div class="track" id="track"></div>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="pPath">My to-dos</button><button role="tab" aria-selected="false" data-p="pClass">My class</button><button role="tab" aria-selected="false" data-p="pWho">Who's who</button></div>
+ <div class="pane on" id="pPath"><h2>Your to-dos</h2><p class="hint">Required setup and Kit get you ready to play. Skills, Knowledge, and Community items are recommended to help you learn the game and feel at home. <span class="mstar">★</span> marks a milestone: finishing it lights up a stop on your road. Match-ready counts the required items.</p>
+ <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="req" aria-pressed="false">Required setup</button><button data-f="kit" aria-pressed="false">Kit</button><button data-f="skill" aria-pressed="false">Skills</button><button data-f="know" aria-pressed="false">Knowledge</button><button data-f="connect" aria-pressed="false">Community</button></div>
+ <div class="panel" id="list"></div><p class="note">Quizzes are paused for now and can come back later.</p></div>
+ <div class="pane" id="pClass"><h2 id="classHead">Class of 2027</h2><p class="sub">Everyone who has signed up this year. Say hi in the Class of 2027 WhatsApp chat.</p><div class="class" id="mates"></div></div>
+ <div class="pane" id="pWho"><h2>2027 board</h2><div class="who2" id="board"></div></div>
+</section>
+
+<!-- Leader sign-in -->
+<section class="view" id="leadin"><div class="signin">
+ <h1 style="font-size:34px">Leadership <span class="gold">view</span></h1>
+ <p class="sub" style="font-size:16px">Sign in with your @gkrfc.com Google account to see the class tracker and edit the to-do list.</p>
+ <div class="gsi" id="gsi"></div>
+ <p class="err" id="leadErr" role="alert" style="margin-top:12px"></p>
+ <p class="note">New player? <a class="lnk" href="#">Player sign-up</a></p>
+</div></section>
+
+<!-- Leadership view -->
+<section class="view" id="coach">
+ <h1 style="font-size:36px">Class of 2027 · <span class="gold" id="readyHead"></span></h1>
+ <p class="sub" id="meLine"></p>
+ <div class="stats" id="stats"></div>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="lTrack">Tracker</button><button role="tab" aria-selected="false" data-p="lEdit">To-do editor</button></div>
+ <div class="pane on" id="lTrack">
+  <div class="toolbar">
+   <label>Search<input type="search" id="q" placeholder="Name or email"></label>
+   <label>Show<select id="show">
+    <option value="all">Everyone</option><option value="nudge">Needs a nudge</option><option value="ready">Match-ready</option>
+    <option value="squire">Squires</option><option value="knight">Knights</option>
+    <option value="m-practice">Missing: first practice</option><option value="m-social">Missing: social</option><option value="m-kit">Missing: kit</option>
+    <option value="m-dues">Missing: dues</option><option value="m-cipp">Missing: CIPP</option><option value="m-match">Missing: first match</option>
+   </select></label>
+   <label>Sort<select id="sort">
+    <option value="name">Name A–Z</option><option value="most">Most done</option><option value="least">Least done</option>
+    <option value="recent">Recently active</option><option value="quiet">Quietest first</option>
+    <option value="newest">Newest sign-ups</option><option value="oldest">Oldest sign-ups</option>
+   </select></label>
+   <button class="btn" id="csv" type="button">Download CSV</button>
+  </div>
+  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+   <div><div class="panel scroll"><table><thead><tr><th>Player</th><th>Rank</th><th>Ready</th><th>Practice</th><th>Social</th><th>Kit</th><th>Dues</th><th>CIPP</th><th>Match</th></tr></thead><tbody id="rows"></tbody></table>
+   <p class="note" id="showing"></p>
+   <p class="note"><span class="d y"></span> done &nbsp; <span class="d p"></span> in progress &nbsp; <span class="d"></span> not yet &nbsp; Ready = share of required to-dos ticked.</p></div></div>
+   <div><h2 style="margin-top:0">Needs a nudge</h2><div class="panel" id="nudges"></div>
+   <p class="note">Listed if a Squire has ticked nothing for 14 days, hasn't paid dues 14 days after signing up, or isn't CIPP'd 28 days after signing up.</p></div>
+  </div>
+ </div>
+ <div class="pane" id="lEdit">
+  <p class="hint" style="margin-top:14px">Changes show up for players the next time they open the app. Rewording keeps everyone's ticks. Hiding takes an item off players' lists but keeps their past ticks; you can show it again any time. The stops on "Your road" are tied to first practice, social, cleats, mouthguard, dues, CIPP and first match, so reword those freely rather than replacing them.</p>
+  <div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn" type="button" id="addTask">Add a to-do</button><button class="btn ghost" type="button" id="addTip">Add a tip</button></div>
+  <div class="panel" id="edList"></div>
+ </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+ <form class="form" id="edForm" method="dialog" novalidate style="margin-top:0">
+  <h2 id="dlgTitle">Edit to-do</h2>
+  <label>Wording<textarea id="fText" maxlength="300" required></textarea></label>
+  <p class="hint" id="tipHint" hidden>Start with a short title and a colon, for example "Where to watch: …". The title shows in bold.</p>
+  <label>Phase<input type="text" id="fPhase" list="phaseList" maxlength="80" required></label>
+  <datalist id="phaseList"></datalist>
+  <label>Category<select id="fCat">
+   <option value="setup">Required setup</option><option value="kit">Kit</option><option value="skill">Skills</option>
+   <option value="know">Knowledge</option><option value="connect">Community</option><option value="match">Finish line</option>
+  </select></label>
+  <div id="taskOnly" class="form" style="margin:0">
+   <label class="check"><input type="checkbox" id="fReq"> Required (counts toward match-ready)</label>
+   <label class="check"><input type="checkbox" id="fMs"> Milestone (shows a gold ★)</label>
+   <div class="two"><label>Link 1 (optional)<input type="url" id="fL1" placeholder="https://"></label><label>Button text<input type="text" id="fL1t" maxlength="30" placeholder="Open"></label></div>
+   <div class="two"><label>Link 2 (optional)<input type="url" id="fL2" placeholder="https://"></label><label>Button text<input type="text" id="fL2t" maxlength="30" placeholder="Open"></label></div>
+  </div>
+  <label class="check"><input type="checkbox" id="fHid"> Hidden from players</label>
+  <p class="err" id="edErr" role="alert"></p>
+  <div class="row"><button class="btn ghost" type="button" id="edCancel">Cancel</button><button class="btn" type="submit" id="edSave">Save</button></div>
+ </form>
+</dialog>
+</main>
+
+<script>{
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n).split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const DAY=864e5,ago=d=>Math.floor((Date.now()-new Date(d))/DAY);
+const fmt=d=>new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+let toastT;const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','alert');document.body.append(t)}t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),5000)};
+async function api(path,{method='POST',body,token}={}){
+ const headers={};if(body)headers['content-type']='application/json';if(token)headers.authorization='Bearer '+token;
+ let r;try{r=await fetch(path,{method,headers,body:body?JSON.stringify(body):undefined})}catch(e){return{ok:false,status:0,data:{error:"Can't reach the server. Check your connection and try again."}}}
+ let data={};try{data=await r.json()}catch(e){}
+ return{ok:r.ok,status:r.status,data};
+}
+const show=v=>{$('loading').hidden=true;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==v));scrollTo(0,0)};
+const setNav=html=>{$('nav').innerHTML=html};
+document.querySelectorAll('.tabs').forEach(tb=>tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x==b));tb.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id==b.dataset.p))}));
+
+// Items are grouped by phase, phases in the order they first appear.
+const byPhase=items=>{const m=new Map();for(const i of items){if(!m.has(i.phase))m.set(i.phase,[]);m.get(i.phase).push(i)}return[...m]};
+const TY={setup:["Required setup","ty-s"],kit:["Kit","ty-kit"],know:["Knowledge","ty-l"],skill:["Skills","ty-k"],connect:["Community","ty-c"],match:["Finish line","ty-m"]};
+const tipHtml=t=>{const k=t.indexOf(': ');return k>0&&k<40?`<b>${esc(t.slice(0,k))}</b> ${esc(t.slice(k+2))}`:esc(t)};
+
+// The six stops on the road, tied to permanent item ids.
+const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Buy your rugby kit","cleats and mouthguard",["cleats","mouthguard"]],["Pay dues","$225",["dues"]],["Get CIPP'd","$100<span class=req>Required to play</span>",["cipp"]],["First match","Become a Knight",["firstmatch"]]];
+
+// ---------- board (Who's who) ----------
+const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
+$('board').innerHTML=BOARD.map(p=>`<div class="lead"><div class="av">${ini(p[0])}</div><div><b>${esc(p[0])}</b><div class="role">${esc(p[1])}</div>${p[2]?`<div class="sub">${esc(p[2])}</div>`:''}</div></div>`).join('');
+
+// =====================================================================
+// PLAYERS
+// =====================================================================
+const PKEY='gk-player';
+let me=null,P={items:[],ticks:{},classmates:[]},cur='all',opn={0:1,1:1};const pending=new Set();
+const loadMe=()=>{try{return JSON.parse(localStorage.getItem(PKEY))}catch(e){return null}};
+const saveMe=m=>{try{localStorage.setItem(PKEY,JSON.stringify(m))}catch(e){}};
+
+function showStart(msg){
+ setNav('');$('codeForm').hidden=false;$('meForm').hidden=true;$('codeErr').textContent=msg||'';show('start');
+}
+$('codeForm').addEventListener('submit',async e=>{e.preventDefault();const code=$('code').value.trim(),b=e.submitter||e.target.querySelector('button');
+ if(!code){$('codeErr').textContent='Enter your class code.';return}
+ b.disabled=true;const r=await api('/api/player',{body:{code}});b.disabled=false;
+ if(!r.ok){$('codeErr').textContent=r.data.error||'Something went wrong.';return}
+ $('codeErr').textContent='';$('codeForm').hidden=true;$('meForm').hidden=false;$('name').focus()});
+$('meForm').addEventListener('submit',async e=>{e.preventDefault();const code=$('code').value.trim(),name=$('name').value.trim(),email=$('email').value.trim(),b=e.submitter||e.target.querySelector('button');
+ if(!name||!email){$('meErr').textContent='Enter your name and email.';return}
+ b.disabled=true;const r=await api('/api/player',{body:{code,name,email}});b.disabled=false;
+ if(r.status==401){showStart(r.data.error);return}
+ if(!r.ok){$('meErr').textContent=r.data.error||'Something went wrong.';return}
+ $('meErr').textContent='';me={code,email:r.data.player.email};saveMe(me);openPlayer(r.data)});
+
+async function startPlayer(){
+ me=loadMe();
+ if(!me||!me.code||!me.email)return showStart();
+ const r=await api('/api/player',{body:{code:me.code,email:me.email}});
+ if(r.status==401||r.status==404){localStorage.removeItem(PKEY);return showStart(r.data.error)}
+ if(!r.ok){$('loading').textContent=r.data.error||'Something went wrong. Please reload.';return}
+ openPlayer(r.data);
+}
+function openPlayer(d){
+ P=d;setNav('<button class="lnk" id="out" type="button">Not you? Sign out</button>');
+ $('out').onclick=()=>{localStorage.removeItem(PKEY);me=null;$('code').value='';$('name').value='';$('email').value='';showStart()};
+ const parts=d.player.name.split(/\s+/);$('cardName').textContent=parts.length>1?parts[0]+' '+parts[parts.length-1][0].toUpperCase()+'.':parts[0];
+ $('classHead').textContent=`Class of 2027 · ${d.classmates.length} player${d.classmates.length==1?'':'s'}`;
+ $('mates').innerHTML=d.classmates.map(m=>`<div class="mate ${m.knight?'k':''}"><div class="av">${esc(ini(m.name))}</div><b>${esc(m.name)}</b><div class="sub">${m.knight?'Knight':'Squire'}</div></div>`).join('');
+ refresh();show('player');
+}
+const done=id=>!!P.ticks[id];
+const L=$('list');
+function draw(f){cur=f;L.querySelectorAll('details.ph').forEach(d=>opn[d.dataset.pi]=d.open?1:0);
+ const keep=t=>t.kind=='tip'?(f=='all'||f==t.category):(f=='all'||(f=='req'?t.required:t.category==f));
+ L.innerHTML=byPhase(P.items).map(([name,its],pi)=>{const shown=its.filter(keep);if(!shown.length)return'';const al=its.filter(t=>t.kind=='task'),ad=al.filter(t=>done(t.id)).length;
+ return `<details class="ph" data-pi="${pi}" ${opn[pi]?'open':''}><summary><b>${esc(name)}</b><span class="sub">${ad} of ${al.length} done</span></summary>`+shown.map(t=>t.kind=='tip'?`<div class="tip">${tipHtml(t.text)}</div>`:
+ `<div class="item"><span class="box ${done(t.id)?'x':''}" data-id="${esc(t.id)}" role="checkbox" tabindex="0" aria-checked="${done(t.id)}" aria-label="${esc(t.text)}">${done(t.id)?'✓':''}</span><div style="flex:1">${t.milestone?'<span class="mstar" title="Milestone" aria-label="Milestone">★</span> ':''}${esc(t.text)}<div class="tags"><span class="tag ${(TY[t.category]||TY.know)[1]}">${(TY[t.category]||TY.know)[0]}</span></div></div><div class="links">${t.link1_url?`<a class="go" href="${esc(t.link1_url)}" target="_blank" rel="noopener">${esc(t.link1_label||'Open')}</a>`:''}${t.link2_url?`<a class="go" href="${esc(t.link2_url)}" target="_blank" rel="noopener">${esc(t.link2_label||'Open')}</a>`:''}</div></div>`).join('')+'</details>'}).join('')||'<p class="sub">Nothing in this category yet.</p>'}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.f)});
+
+async function tog(b){const id=b.dataset.id;if(pending.has(id))return;const was=done(id);
+ pending.add(id);if(was)delete P.ticks[id];else P.ticks[id]=new Date().toISOString();refresh();L.querySelector(`.box[data-id="${CSS.escape(id)}"]`)?.focus();
+ const r=await api('/api/tick',{body:{code:me.code,email:me.email,itemId:id,done:!was}});pending.delete(id);
+ if(r.ok)P.ticks=r.data.ticks;else{if(was)P.ticks[id]=1;else delete P.ticks[id];toast(r.data.error||"That didn't save. Try again.");if(r.status==401||r.status==404){localStorage.removeItem(PKEY);return showStart(r.data.error)}}
+ refresh();L.querySelector(`.box[data-id="${CSS.escape(id)}"]`)?.focus()}
+L.addEventListener('click',e=>{const b=e.target.closest('.box');if(b)tog(b)});
+L.addEventListener('keydown',e=>{const b=e.target.closest('.box');if(b&&(e.key==' '||e.key=='Enter')){e.preventDefault();tog(b)}});
+
+function refresh(){
+ const ms=STOPS.map(s=>[s[0],s[1],s[2].every(done)]);
+ $('track').innerHTML=ms.slice(0,-1).map((m,k)=>m[2]&&ms[k+1][2]?`<div class="seg" style="left:${((k+.5)*100/6).toFixed(2)}%;width:${(100/6).toFixed(2)}%"></div>`:'').join('')+ms.map((m,k)=>k==ms.length-1?'<div class="node fin'+(m[2]?' got':'')+'"><div class="dot"><img src="crest.png" alt=""></div><b>'+m[0]+'</b>'+m[1]+'</div>':`<div class="node ${m[2]?'got':''}"><div class="dot">${m[2]?'✓':''}</div><b>${m[0]}</b>${m[1]}</div>`).join('');
+ const rq=P.items.filter(t=>t.kind=='task'&&t.required),pc=rq.length?Math.round(100*rq.filter(t=>done(t.id)).length/rq.length):0,kn=done('firstmatch'),rank=kn?'Knight':'Squire';
+ $('pct1').textContent=pc+'% match-ready';$('pct2').textContent=rank+' · '+pc+'% match-ready';$('bar').style.width=pc+'%';$('rk').textContent=rank;
+ $('head').innerHTML=kn?'You\'re a <span class="gold">Gotham Knight.</span>':'Squire today. <span class="gold">Knight at your first match.</span>';
+ draw(cur);
+}
+const c=$('card');
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')});
+c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')});
+
+// =====================================================================
+// LEADERS
+// =====================================================================
+const LKEY='gk-leader';
+let token=sessionStorage.getItem(LKEY),D=null,gsiReady=null;
+function loadGsi(){return gsiReady??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=()=>{gsiReady=null;no()};document.head.append(s)})}
+async function showLeaderSignIn(msg){
+ setNav('');$('leadErr').textContent=msg||'';show('leadin');
+ const cfg=await api('/api/config',{method:'GET'});
+ if(!cfg.data.googleClientId){$('leadErr').textContent='Google sign-in isn\'t set up yet (GOOGLE_CLIENT_ID is missing).';return}
+ try{await loadGsi()}catch(e){$('leadErr').textContent="Couldn't load Google sign-in. Check your connection and reload.";return}
+ google.accounts.id.initialize({client_id:cfg.data.googleClientId,hd:'gkrfc.com',callback:r=>{token=r.credential;sessionStorage.setItem(LKEY,token);startLeader()}});
+ google.accounts.id.renderButton($('gsi'),{theme:'filled_white',size:'large',text:'signin_with',shape:'pill'});
+}
+function leaderFail(r){
+ token=null;sessionStorage.removeItem(LKEY);
+ if(window.google?.accounts?.id)google.accounts.id.disableAutoSelect();
+ showLeaderSignIn(r.data.error);
+}
+async function startLeader(){
+ if(!token)return showLeaderSignIn();
+ const r=await api('/api/leader/progress',{method:'GET',token});
+ if(r.status==401||r.status==403)return leaderFail(r);
+ if(!r.ok){$('loading').hidden=false;$('loading').textContent=r.data.error||'Something went wrong. Please reload.';return}
+ D=r.data;setNav('<button class="lnk" id="lout" type="button">Sign out</button>');
+ $('lout').onclick=()=>leaderFail({data:{}});
+ $('meLine').textContent='Signed in as '+D.me;
+ renderLeader();show('coach');
+}
+// One summary per player, worked out from their ticks.
+function summarise(p){
+ const t=p.ticks,has=id=>!!t[id];
+ const req=D.items.filter(i=>i.kind=='task'&&i.required&&!i.hidden);
+ const pct=req.length?Math.round(100*req.filter(i=>has(i.id)).length/req.length):0;
+ const last=Math.max(new Date(p.created_at),...Object.values(t).map(d=>+new Date(d)));
+ const knight=has('firstmatch'),joined=ago(p.created_at),quiet=ago(last);
+ // Match-ready = every required to-do except the match itself (Knights count too).
+ const ready=knight||(req.length>0&&req.filter(i=>i.id!='firstmatch').every(i=>has(i.id)));
+ const cells={practice:+has('practice'),social:+has('social'),kit:has('cleats')&&has('mouthguard')?1:has('cleats')||has('mouthguard')?2:0,dues:+has('dues'),cipp:+has('cipp'),match:+knight};
+ const why=[];
+ if(!knight){
+  if(quiet>=14)why.push(Object.keys(t).length?`No to-dos ticked in ${quiet} days`:`Nothing ticked since joining ${quiet} days ago`);
+  if(joined>=14&&!has('dues'))why.push('Dues not paid yet');
+  if(joined>=28&&!has('cipp'))why.push("Not CIPP'd yet");
+ }
+ return{...p,pct,last,knight,ready,cells,why};
+}
+function renderLeader(){
+ const S=D.players.map(summarise);D.sum=S;
+ const n=f=>S.filter(f).length;
+ $('readyHead').textContent=n(s=>s.ready)+' match-ready';
+ $('stats').innerHTML=[[S.length,'new players'],[n(s=>s.cells.dues),'dues paid'],[n(s=>s.cells.cipp),"CIPP'd"],[n(s=>s.why.length),'need a nudge']].map(x=>`<div class="stat"><div class="n">${x[0]}</div>${x[1]}</div>`).join('');
+ const nd=S.filter(s=>s.why.length).sort((a,b)=>a.last-b.last);
+ $('nudges').innerHTML=nd.length?nd.map(s=>`<div class="nudge"><div><b>${esc(s.name)}</b><div class="sub">${s.why.map(esc).join(' · ')}</div></div></div>`).join(''):'<p class="sub">Nobody right now.</p>';
+ drawRows();drawEditor();
+}
+function drawRows(){
+ const q=$('q').value.trim().toLowerCase(),f=$('show').value,o=$('sort').value;
+ let S=D.sum.filter(s=>!q||s.name.toLowerCase().includes(q)||s.email.includes(q));
+ S=S.filter(s=>f=='all'?1:f=='nudge'?s.why.length:f=='ready'?s.ready:f=='knight'?s.knight:f=='squire'?!s.knight:f.startsWith('m-')?s.cells[f.slice(2)]!=1:1);
+ const by={name:(a,b)=>a.name.localeCompare(b.name),most:(a,b)=>b.pct-a.pct,least:(a,b)=>a.pct-b.pct,recent:(a,b)=>b.last-a.last,quiet:(a,b)=>a.last-b.last,newest:(a,b)=>new Date(b.created_at)-new Date(a.created_at),oldest:(a,b)=>new Date(a.created_at)-new Date(b.created_at)};
+ S.sort((a,b)=>by[o](a,b)||a.name.localeCompare(b.name));
+ const dot=v=>`<td><span class="d ${v==1?'y':v==2?'p':''}" aria-label="${v==1?'done':v==2?'in progress':'not yet'}"></span></td>`;
+ $('rows').innerHTML=S.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="sub">${esc(s.email)} · active ${fmt(s.last)}</div></td><td><span class="chip ${s.knight?'k':''}">${s.knight?'Knight':'Squire'}</span></td><td class="mono">${s.pct}%</td>${['practice','social','kit','dues','cipp','match'].map(k=>dot(s.cells[k])).join('')}</tr>`).join('')||`<tr><td colspan="9" class="sub">${D.sum.length?'No players match.':'No players have signed up yet.'}</td></tr>`;
+ $('showing').textContent=`Showing ${S.length} of ${D.sum.length} players.`;
+}
+['q','show','sort'].forEach(id=>$(id).addEventListener('input',drawRows));
+$('csv').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;
+ try{const r=await fetch('/api/leader/export',{headers:{authorization:'Bearer '+token}});
+  if(r.status==401||r.status==403)return leaderFail({data:await r.json().catch(()=>({}))});
+  if(!r.ok)throw 0;
+  const name=(r.headers.get('content-disposition')||'').match(/filename="([^"]+)"/)?.[1]||'gotham-onboarding.csv';
+  const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(err){toast("Couldn't download the CSV. Try again.")}finally{b.disabled=false}});
+
+// ---------- to-do editor ----------
+let busy=false,editing=null;
+function drawEditor(){
+ const groups=byPhase(D.items);
+ $('phaseList').innerHTML=groups.map(([p])=>`<option value="${esc(p)}">`).join('');
+ $('edList').innerHTML=groups.map(([name,its])=>`<h2 style="margin:14px 0 4px;font-size:16px">${esc(name)}</h2>`+its.map((t,k)=>`<div class="ed ${t.hidden?'off':''}" data-id="${esc(t.id)}">
+  <div class="mv"><button type="button" data-a="up" aria-label="Move up: ${esc(t.text)}" ${k==0||busy?'disabled':''}>↑</button><button type="button" data-a="down" aria-label="Move down: ${esc(t.text)}" ${k==its.length-1||busy?'disabled':''}>↓</button></div>
+  <div class="txt">${t.milestone?'<span class="mstar">★</span> ':''}<span>${esc(t.text)}</span><div class="tags">${t.kind=='tip'?'<span class="tag">Tip</span>':''}<span class="tag ${(TY[t.category]||TY.know)[1]}">${(TY[t.category]||TY.know)[0]}</span>${t.required?'<span class="tag rq">Required</span>':''}${t.hidden?'<span class="tag off">Hidden</span>':''}</div></div>
+  <div class="act"><button type="button" data-a="edit" ${busy?'disabled':''}>Edit</button><button type="button" data-a="hide" ${busy?'disabled':''}>${t.hidden?'Show':'Hide'}</button></div></div>`).join('')).join('');
+}
+async function save(method,body){
+ busy=true;drawEditor();
+ const r=await api('/api/leader/items',{method,body,token});
+ busy=false;
+ if(r.status==401||r.status==403){leaderFail(r);return r}
+ if(r.ok){D.items=r.data.items;renderLeader()}else drawEditor();
+ return r;
+}
+$('edList').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b||busy)return;
+ const id=b.closest('.ed').dataset.id,t=D.items.find(i=>i.id==id),a=b.dataset.a;
+ if(a=='edit')return openDlg(t);
+ if(a=='hide'){const r=await save('PATCH',{id,hidden:!t.hidden});if(!r.ok)toast(r.data.error||"That didn't save.");return}
+ // Reorder within the phase, then save the whole list's order.
+ const flat=byPhase(D.items).flatMap(([,its])=>its),i=flat.indexOf(t),j=a=='up'?i-1:i+1;
+ if(!flat[j]||flat[j].phase!=t.phase)return;
+ [flat[i],flat[j]]=[flat[j],flat[i]];
+ const r=await save('PUT',{order:flat.map(x=>x.id)});
+ if(r.ok)document.querySelector(`.ed[data-id="${CSS.escape(id)}"] [data-a="${a}"]:not(:disabled)`)?.focus();
+ else toast(r.data.error||"That didn't save.");
+});
+function openDlg(t,kind){
+ editing=t||{kind,phase:byPhase(D.items).at(-1)?.[0]||'',category:kind=='tip'?'know':'setup'};
+ const k=editing.kind;
+ $('dlgTitle').textContent=(t?'Edit ':'Add ')+(k=='tip'?'tip':'to-do');
+ $('fText').value=editing.text||'';$('fPhase').value=editing.phase||'';$('fCat').value=editing.category;
+ $('fReq').checked=!!editing.required;$('fMs').checked=!!editing.milestone;$('fHid').checked=!!editing.hidden;
+ $('fL1').value=editing.link1_url||'';$('fL1t').value=editing.link1_url?editing.link1_label||'':'';
+ $('fL2').value=editing.link2_url||'';$('fL2t').value=editing.link2_url?editing.link2_label||'':'';
+ $('taskOnly').hidden=k=='tip';$('tipHint').hidden=k!='tip';$('edErr').textContent='';
+ $('dlg').showModal();$('fText').focus();
+}
+$('addTask').onclick=()=>openDlg(null,'task');
+$('addTip').onclick=()=>openDlg(null,'tip');
+$('edCancel').onclick=()=>$('dlg').close();
+$('edForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+ const body={text:$('fText').value,phase:$('fPhase').value,category:$('fCat').value,hidden:$('fHid').checked,required:$('fReq').checked,milestone:$('fMs').checked,
+  link1_url:$('fL1').value.trim(),link1_label:$('fL1t').value.trim(),link2_url:$('fL2').value.trim(),link2_label:$('fL2t').value.trim()};
+ if(!body.text.trim()||!body.phase.trim()){$('edErr').textContent='Wording and phase are both needed.';return}
+ $('edSave').disabled=true;
+ const r=editing.id?await save('PATCH',{id:editing.id,...body}):await save('POST',{kind:editing.kind,...body});
+ $('edSave').disabled=false;
+ if(r.ok)$('dlg').close();else if($('dlg').open)$('edErr').textContent=r.data.error||"That didn't save.";
+});
+
+// =====================================================================
+// Which screen? "#leaders" in the address opens the leadership side.
+// =====================================================================
+const route=()=>location.hash=='#leaders'?startLeader():startPlayer();
+addEventListener('hashchange',route);
+route();
+}</script>
+</body></html>

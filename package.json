@@ -1,0 +1,16 @@
+{
+  "name": "gotham-onboarding",
+  "private": true,
+  "description": "Gotham Knights RFC new-player onboarding app",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "google-auth-library": "^11.4.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}
