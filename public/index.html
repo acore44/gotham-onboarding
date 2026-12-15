@@ -159,7 +159,6 @@ nav .lnk{color:#D9E0EF;padding:10px 4px}
 td .sub{font-size:12px}
 .loading{text-align:center;color:var(--mut);padding:60px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#FF9C8F;color:var(--navy);font-weight:700;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px #0008;z-index:10;max-width:90vw}
-.gsi{display:flex;justify-content:center;min-height:44px;margin-top:18px}
 .ed{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--n5);flex-wrap:wrap}
 .ed:first-child{border-top:0}
 .ed .txt{flex:1 1 260px}
@@ -223,9 +222,13 @@ dialog h2{margin-top:0}
 <!-- Leader sign-in -->
 <section class="view" id="leadin"><div class="signin">
  <h1 style="font-size:34px">Leadership <span class="gold">view</span></h1>
- <p class="sub" style="font-size:16px">Sign in with your @gkrfc.com Google account to see the class tracker and edit the to-do list.</p>
- <div class="gsi" id="gsi"></div>
- <p class="err" id="leadErr" role="alert" style="margin-top:12px"></p>
+ <p class="sub" style="font-size:16px">Enter your @gkrfc.com email to see the class tracker and edit the to-do list.</p>
+ <form class="form" id="leadForm" novalidate>
+  <label>Your @gkrfc.com email<input type="email" id="leadEmail" autocomplete="email" required></label>
+  <p class="err" id="leadErr" role="alert"></p>
+  <button class="btn" type="submit">Open leadership view</button>
+  <p class="note" style="margin:0">This device will remember you until you sign out.</p>
+ </form>
  <p class="note">New player? <a class="lnk" href="#">Player sign-up</a></p>
 </div></section>
 
@@ -298,8 +301,8 @@ const ini=n=>String(n).split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(
 const DAY=864e5,ago=d=>Math.floor((Date.now()-new Date(d))/DAY);
 const fmt=d=>new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 let toastT;const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','alert');document.body.append(t)}t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),5000)};
-async function api(path,{method='POST',body,token}={}){
- const headers={};if(body)headers['content-type']='application/json';if(token)headers.authorization='Bearer '+token;
+async function api(path,{method='POST',body,leader}={}){
+ const headers={};if(body)headers['content-type']='application/json';if(leader)headers['x-leader-email']=leader;
  let r;try{r=await fetch(path,{method,headers,body:body?JSON.stringify(body):undefined})}catch(e){return{ok:false,status:0,data:{error:"Can't reach the server. Check your connection and try again."}}}
  let data={};try{data=await r.json()}catch(e){}
  return{ok:r.ok,status:r.status,data};
@@ -391,25 +394,22 @@ c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.re
 // =====================================================================
 // LEADERS
 // =====================================================================
-const LKEY='gk-leader';
-let token=sessionStorage.getItem(LKEY),D=null,gsiReady=null;
-function loadGsi(){return gsiReady??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=()=>{gsiReady=null;no()};document.head.append(s)})}
-async function showLeaderSignIn(msg){
- setNav('');$('leadErr').textContent=msg||'';show('leadin');
- const cfg=await api('/api/config',{method:'GET'});
- if(!cfg.data.googleClientId){$('leadErr').textContent='Google sign-in isn\'t set up yet (GOOGLE_CLIENT_ID is missing).';return}
- try{await loadGsi()}catch(e){$('leadErr').textContent="Couldn't load Google sign-in. Check your connection and reload.";return}
- google.accounts.id.initialize({client_id:cfg.data.googleClientId,hd:'gkrfc.com',callback:r=>{token=r.credential;sessionStorage.setItem(LKEY,token);startLeader()}});
- google.accounts.id.renderButton($('gsi'),{theme:'filled_white',size:'large',text:'signin_with',shape:'pill'});
+// MVP: leaders are trusted by their @gkrfc.com email (no password or code yet).
+const LKEY='gk-leader-email';
+let leader=null,D=null;try{leader=localStorage.getItem(LKEY)}catch(e){}
+function showLeaderSignIn(msg){
+ setNav('');$('leadErr').textContent=msg||'';show('leadin');$('leadEmail').focus();
 }
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();const v=$('leadEmail').value.trim().toLowerCase();
+ if(!/^[^\s@]+@gkrfc\.com$/.test(v)){$('leadErr').textContent='Enter an email ending in @gkrfc.com.';return}
+ leader=v;try{localStorage.setItem(LKEY,v)}catch(e){}startLeader()});
 function leaderFail(r){
- token=null;sessionStorage.removeItem(LKEY);
- if(window.google?.accounts?.id)google.accounts.id.disableAutoSelect();
+ leader=null;try{localStorage.removeItem(LKEY)}catch(e){}
  showLeaderSignIn(r.data.error);
 }
 async function startLeader(){
- if(!token)return showLeaderSignIn();
- const r=await api('/api/leader/progress',{method:'GET',token});
+ if(!leader)return showLeaderSignIn();
+ const r=await api('/api/leader/progress',{method:'GET',leader});
  if(r.status==401||r.status==403)return leaderFail(r);
  if(!r.ok){$('loading').hidden=false;$('loading').textContent=r.data.error||'Something went wrong. Please reload.';return}
  D=r.data;setNav('<button class="lnk" id="lout" type="button">Sign out</button>');
@@ -456,7 +456,7 @@ function drawRows(){
 }
 ['q','show','sort'].forEach(id=>$(id).addEventListener('input',drawRows));
 $('csv').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;
- try{const r=await fetch('/api/leader/export',{headers:{authorization:'Bearer '+token}});
+ try{const r=await fetch('/api/leader/export',{headers:{'x-leader-email':leader}});
   if(r.status==401||r.status==403)return leaderFail({data:await r.json().catch(()=>({}))});
   if(!r.ok)throw 0;
   const name=(r.headers.get('content-disposition')||'').match(/filename="([^"]+)"/)?.[1]||'gotham-onboarding.csv';
@@ -475,7 +475,7 @@ function drawEditor(){
 }
 async function save(method,body){
  busy=true;drawEditor();
- const r=await api('/api/leader/items',{method,body,token});
+ const r=await api('/api/leader/items',{method,body,leader});
  busy=false;
  if(r.status==401||r.status==403){leaderFail(r);return r}
  if(r.ok){D.items=r.data.items;renderLeader()}else drawEditor();
