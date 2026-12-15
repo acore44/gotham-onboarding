@@ -1,13 +1,11 @@
 // Automated tests for the API functions. Run with:  npm test
 // They use PGlite (a small Postgres that runs inside Node) in place of Neon,
-// and a pretend Google checker, so no accounts or internet are needed.
+// so no accounts or internet are needed.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { setDbForTests } from '../lib/db.js';
-import { setGoogleVerifierForTests } from '../lib/auth.js';
-import * as config from '../api/config.js';
 import * as player from '../api/player.js';
 import * as tick from '../api/tick.js';
 import * as progress from '../api/leader/progress.js';
@@ -15,7 +13,6 @@ import * as exportCsv from '../api/leader/export.js';
 import * as items from '../api/leader/items.js';
 
 process.env.CLASS_CODE = 'Knights27';
-process.env.GOOGLE_CLIENT_ID = 'test-client-id';
 
 before(async () => {
   const pg = new PGlite();
@@ -27,26 +24,16 @@ before(async () => {
   };
   fake.query = async (text, params = []) => (await pg.query(text, params)).rows;
   setDbForTests(fake);
-  setGoogleVerifierForTests(async (token) => {
-    if (token === 'leader') return { email: 'coach@gkrfc.com', hd: 'gkrfc.com', email_verified: true };
-    if (token === 'gmail') return { email: 'someone@gmail.com', email_verified: true };
-    throw new Error('bad token');
-  });
 });
 
 const post = (fn, body, headers = {}) =>
   fn(new Request('http://x/api', { method: 'POST', headers, body: JSON.stringify(body) }));
-const call = (fn, method, body, token = 'leader') =>
+const call = (fn, method, body, leader = 'Coach@GKRFC.com') =>
   fn(new Request('http://x/api', {
     method,
-    headers: token ? { authorization: `Bearer ${token}` } : {},
+    headers: leader ? { 'x-leader-email': leader } : {},
     body: body ? JSON.stringify(body) : undefined,
   }));
-
-test('config gives the Google client ID', async () => {
-  const r = await config.GET();
-  assert.deepEqual(await r.json(), { googleClientId: 'test-client-id' });
-});
 
 test('class code is checked (ignoring capitals and spaces)', async () => {
   assert.equal((await post(player.POST, { code: 'wrong' })).status, 401);
@@ -82,13 +69,15 @@ test('player sign-up, return visit, tick and untick', async () => {
   assert.ok(!JSON.stringify(b.classmates).includes('@'), 'classmates never include emails');
 });
 
-test('leader calls need a gkrfc.com Google account', async () => {
+test('leader calls need an @gkrfc.com email', async () => {
   assert.equal((await call(progress.GET, 'GET', null, null)).status, 401);
-  assert.equal((await call(progress.GET, 'GET', null, 'expired')).status, 401);
-  assert.equal((await call(progress.GET, 'GET', null, 'gmail')).status, 403);
-  assert.equal((await call(exportCsv.GET, 'GET', null, 'gmail')).status, 403);
-  assert.equal((await call(items.GET, 'GET', null, 'gmail')).status, 403);
-  assert.equal((await call(items.POST, 'POST', { text: 'x', phase: 'p', category: 'kit' }, 'gmail')).status, 403);
+  assert.equal((await call(progress.GET, 'GET', null, 'not an email')).status, 400);
+  assert.equal((await call(progress.GET, 'GET', null, 'someone@gmail.com')).status, 403);
+  assert.equal((await call(exportCsv.GET, 'GET', null, 'someone@gmail.com')).status, 403);
+  assert.equal((await call(items.GET, 'GET', null, 'someone@gmail.com')).status, 403);
+  assert.equal((await call(items.GET, 'GET', null, 'coach@gkrfc.com.evil.net')).status, 403, 'look-alike domains refused');
+  assert.equal((await call(items.GET, 'GET', null, 'coach@notgkrfc.com')).status, 403);
+  assert.equal((await call(items.POST, 'POST', { text: 'x', phase: 'p', category: 'kit' }, 'someone@gmail.com')).status, 403);
   const r = await call(progress.GET, 'GET');
   assert.equal(r.status, 200);
   const b = await r.json();
