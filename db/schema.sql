@@ -45,7 +45,7 @@ INSERT INTO items (id, position, kind, phase, text, category, required, mileston
 ('practice',   10, 'task', 'Phase 1 · Getting oriented', 'Come to your first practice', 'skill', false, true, NULL, NULL, NULL, NULL),
 ('waiver',     20, 'task', 'Phase 1 · Getting oriented', 'Complete the club waiver', 'setup', true, false, NULL, NULL, NULL, NULL),
 ('whatsapp',   30, 'task', 'Phase 1 · Getting oriented', 'Add your photo and name to your WhatsApp profile', 'connect', false, false, NULL, NULL, NULL, NULL),
-('sportsyou',  40, 'task', 'Phase 1 · Getting oriented', 'Create a SportsYou account', 'setup', true, false, 'https://sportsyou.com/', 'Open', NULL, NULL),
+('sportsyou',  40, 'task', 'Phase 1 · Getting oriented', 'Create a SportsYou account (Team code: TQ38-VSCW)', 'setup', true, false, 'https://sportsyou.com/', 'Open', NULL, NULL),
 ('rugby101',   50, 'task', 'Phase 1 · Getting oriented', 'Learn the basics of rugby: Rugby 101', 'know', false, false, 'https://www.youtube.com/watch?v=qZp4KvIhBJk', 'Watch', NULL, NULL),
 ('cleats',     60, 'task', 'Phase 1 · Getting oriented', 'Buy cleats', 'kit', true, true, 'https://www.joesnewbalanceoutlet.com/men/shoes/cleats/', 'Shop', NULL, NULL),
 ('tip-cleats', 65, 'tip',  'Phase 1 · Getting oriented', 'Cleats: 442s and Tekelas are great options. Otherwise, standard soccer cleats work well.', 'kit', false, false, NULL, NULL, NULL, NULL),
