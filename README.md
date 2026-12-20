@@ -47,6 +47,13 @@ Change `CLASS_CODE` each season: players on the old code are asked to sign up ag
    `CLASS_CODE`.
 5. **Redeploy** (Deployments → ⋯ → Redeploy) so the new settings take effect.
 
+## Updating the to-do list later
+
+`db/schema.sql` only adds to-dos that don't exist yet, so changes to existing
+to-dos come as small files in `db/updates/`. After merging one, open Neon's SQL
+Editor, paste the file and click Run. Ticks are kept, and running it twice is
+harmless. (Leaders can also make most of these changes by hand in the to-do editor.)
+
 ## Running the tests
 
 ```bash

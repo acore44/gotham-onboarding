@@ -46,7 +46,7 @@ test('player sign-up, return visit, tick and untick', async () => {
   assert.equal(r.status, 200);
   let b = await r.json();
   assert.deepEqual(b.player, { name: 'Sam Taylor', email: 'sam@example.com' });
-  assert.equal(b.items.length, 22);
+  assert.equal(b.items.length, 23);
   assert.deepEqual(b.ticks, {});
   assert.deepEqual(b.classmates, [{ name: 'Sam T.', knight: false }]);
 
@@ -96,7 +96,7 @@ test('CSV download', async () => {
   const lines = text.slice(1).trim().split('\r\n');
   assert.equal(lines.length, 3);
   assert.match(lines[0], /^"Name","Email","Joined","Last active","Rank","Match-ready %","Come to your first practice"/);
-  assert.match(lines[1], /^"Sam Taylor","sam@example.com",.*"Knight","13"/);
+  assert.match(lines[1], /^"Sam Taylor","sam@example.com",.*"Knight","14"/);
   assert.match(lines[2], /^"'=HYPERLINK\(""x""\)"/, 'formula-looking names are defused');
 });
 
