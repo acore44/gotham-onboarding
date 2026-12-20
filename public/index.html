@@ -87,8 +87,8 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .node b{display:block;color:#fff;font-size:13px}
 .node.fin .dot{width:54px;height:54px;margin-top:-6px;border-color:var(--gold);background:var(--navy);box-shadow:0 0 0 4px #FEC52633,0 0 18px #FEC52666}
 .node.fin .dot img{width:30px}
-.node.fin:not(.got) .dot{animation:finglow 2.6s ease-in-out infinite}
-@keyframes finglow{0%,100%{box-shadow:0 0 0 4px #FEC52633,0 0 14px #FEC52655}50%{box-shadow:0 0 0 7px #FEC52640,0 0 30px #FEC526aa}}
+.node.fin:not(.got) .dot{box-shadow:0 0 0 5px #FEC52655,0 0 28px 6px #FEC526aa;animation:finglow 2.4s ease-in-out infinite}
+@keyframes finglow{0%,100%{box-shadow:0 0 0 4px #FEC52644,0 0 16px 2px #FEC52688}50%{box-shadow:0 0 0 10px #FEC52633,0 0 44px 12px #FEC526cc}}
 .node.fin b{color:var(--gold)}
 .ranks{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-top:6px}
 .class{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -319,7 +319,7 @@ const TY={setup:["Required setup","ty-s"],kit:["Kit","ty-kit"],know:["Knowledge"
 const tipHtml=t=>{const k=t.indexOf(': ');return k>0&&k<40?`<b>${esc(t.slice(0,k))}</b> ${esc(t.slice(k+2))}`:esc(t)};
 
 // The six stops on the road, tied to permanent item ids.
-const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Get CIPP'd","$100<span class=req>Required to play</span>",["cipp"]],["Buy your rugby kit","cleats and mouthguard",["cleats","mouthguard"]],["Pay dues","$225",["dues"]],["First match","Become a Knight",["firstmatch"]]];
+const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Pay dues","$225",["dues"]],["Get CIPP'd","$100",["cipp"]],["Buy match essentials","cleats and mouthguard",["cleats","mouthguard"]],["First match","Become a Knight",["firstmatch"]]];
 
 // ---------- board (Who's who) ----------
 const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
