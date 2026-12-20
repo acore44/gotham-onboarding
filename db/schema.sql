@@ -45,7 +45,7 @@ INSERT INTO items (id, position, kind, phase, text, category, required, mileston
 ('practice',   10, 'task', 'Phase 1 · Getting oriented', 'Come to your first practice', 'skill', false, true, NULL, NULL, NULL, NULL),
 ('waiver',     20, 'task', 'Phase 1 · Getting oriented', 'Complete the club waiver', 'setup', true, false, NULL, NULL, NULL, NULL),
 ('whatsapp',   30, 'task', 'Phase 1 · Getting oriented', 'Add your photo and name to your WhatsApp profile', 'connect', false, false, NULL, NULL, NULL, NULL),
-('sportsyou',  40, 'task', 'Phase 1 · Getting oriented', 'Create a SportsYou account', 'setup', true, false, 'https://sportsyou.com/', 'Open', NULL, NULL),
+('sportsyou',  40, 'task', 'Phase 1 · Getting oriented', 'Create a SportsYou account (Team code: TQ38-VSCW)', 'setup', true, false, 'https://sportsyou.com/', 'Open', NULL, NULL),
 ('rugby101',   50, 'task', 'Phase 1 · Getting oriented', 'Learn the basics of rugby: Rugby 101', 'know', false, false, 'https://www.youtube.com/watch?v=qZp4KvIhBJk', 'Watch', NULL, NULL),
 ('cleats',     60, 'task', 'Phase 1 · Getting oriented', 'Buy cleats', 'kit', true, true, 'https://www.joesnewbalanceoutlet.com/men/shoes/cleats/', 'Shop', NULL, NULL),
 ('tip-cleats', 65, 'tip',  'Phase 1 · Getting oriented', 'Cleats: 442s and Tekelas are great options. Otherwise, standard soccer cleats work well.', 'kit', false, false, NULL, NULL, NULL, NULL),
@@ -53,7 +53,6 @@ INSERT INTO items (id, position, kind, phase, text, category, required, mileston
 ('social',     80, 'task', 'Phase 1 · Getting oriented', 'Go to your first Gotham social', 'connect', false, true, NULL, NULL, NULL, NULL),
 ('dues',       90, 'task', 'Phase 1 · Getting oriented', 'Pay your dues ($225)', 'setup', true, true, NULL, NULL, NULL, NULL),
 ('bridge',    100, 'task', 'Phase 1 · Getting oriented', 'Download the Bridge workout app (unlocks once your dues are paid)', 'skill', false, false, NULL, NULL, NULL, NULL),
-('cipp',      105, 'task', 'Phase 2 · Learning the game and your role', 'Get CIPP''d before your first game', 'setup', true, true, 'https://drive.google.com/file/d/1oXusX21RFSYCeoWVfM-YSdXbVS1w8Vql/view?usp=sharing', 'Instructions', NULL, NULL),
 ('shorts',    110, 'task', 'Phase 2 · Learning the game and your role', 'Buy rugby shorts', 'kit', false, false, NULL, NULL, NULL, NULL),
 ('positions', 120, 'task', 'Phase 2 · Learning the game and your role', 'Learn the 15 positions in 10 minutes', 'know', false, false, 'https://www.youtube.com/watch?v=KguWIJlviXg', 'Watch', NULL, NULL),
 ('pass',      130, 'task', 'Phase 2 · Learning the game and your role', 'Perfect your rugby pass', 'skill', false, false, 'https://www.youtube.com/watch?v=TVdt5quioaI', 'Watch', 'https://www.youtube.com/watch?v=vp_ulER6RKQ', 'Progression'),
@@ -64,5 +63,6 @@ INSERT INTO items (id, position, kind, phase, text, category, required, mileston
 ('fullmatch', 180, 'task', 'Phase 3 · Building confidence and connection', 'Watch your first full rugby match', 'know', false, false, 'https://www.youtube.com/watch?v=RQUy1eyns_Y', 'Watch', 'https://docs.google.com/document/d/1nabnbKVwBuLSrA5dBOYjuWcMKhLXsCgOODXkYHlOO9c/edit?usp=sharing', 'Bingo card'),
 ('tip-watch', 190, 'tip',  'Phase 3 · Building confidence and connection', 'Where to watch: Create a Peacock account to stream international matches, or search YouTube for full matches and highlights.', 'know', false, false, NULL, NULL, NULL, NULL),
 ('veteran',   200, 'task', 'Phase 3 · Building confidence and connection', 'Ask a veteran player about their first rugby match', 'connect', false, false, NULL, NULL, NULL, NULL),
+('cipp',      210, 'task', 'Phase 4 · The finish line', 'Get CIPP''d before your first game', 'setup', true, true, 'https://drive.google.com/file/d/1oXusX21RFSYCeoWVfM-YSdXbVS1w8Vql/view?usp=sharing', 'Instructions', NULL, NULL),
 ('firstmatch',220, 'task', 'Phase 4 · The finish line', 'Play your first match and stay for the Third Half', 'match', true, true, NULL, NULL, NULL, NULL)
 ON CONFLICT (id) DO NOTHING;

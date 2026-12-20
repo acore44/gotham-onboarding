@@ -87,8 +87,8 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .node b{display:block;color:#fff;font-size:13px}
 .node.fin .dot{width:54px;height:54px;margin-top:-6px;border-color:var(--gold);background:var(--navy);box-shadow:0 0 0 4px #FEC52633,0 0 18px #FEC52666}
 .node.fin .dot img{width:30px}
-.node.fin:not(.got) .dot{animation:finglow 2.6s ease-in-out infinite}
-@keyframes finglow{0%,100%{box-shadow:0 0 0 4px #FEC52633,0 0 14px #FEC52655}50%{box-shadow:0 0 0 7px #FEC52640,0 0 30px #FEC526aa}}
+.node.fin:not(.got) .dot{box-shadow:0 0 0 4px #FEC52640,0 0 20px 3px #FEC52677;animation:finglow 4.5s ease-in-out infinite}
+@keyframes finglow{0%,100%{box-shadow:0 0 0 4px #FEC52633,0 0 14px 1px #FEC52655}50%{box-shadow:0 0 0 6px #FEC52640,0 0 26px 5px #FEC52688}}
 .node.fin b{color:var(--gold)}
 .ranks{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-top:6px}
 .class{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -211,7 +211,7 @@ dialog h2{margin-top:0}
    <div class="bar"><i id="bar" style="width:0%"></i></div><div class="ranks"><span id="pct2"></span><span class="gold">Knight</span></div></div>
  </div>
  <h2>Your road to the first match</h2>
- <p class="hint">Welcome to the Gotham Knights Rugby Club! We built this onboarding app just for you, the Class of 2027, to guide you from your first practice to your first match. Each stop lights up as you finish it, and you can do them in any order. When you get to first match, you're officially a Gotham Knight.</p>
+ <p class="hint">Hi <span id="hiName">there</span>, welcome to the Gotham Knights Rugby Club! This onboarding app will guide you, a member of the Class of 2027, from your first practice to first match. Each stop lights up as you finish it, and you can do them in any order. When you get to first match, you're officially a Gotham Knight.</p>
  <div class="track" id="track"></div>
  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="pPath">My to-dos</button><button role="tab" aria-selected="false" data-p="pClass">My class</button><button role="tab" aria-selected="false" data-p="pWho">Who's who</button></div>
  <div class="pane on" id="pPath"><h2>Your to-dos</h2><p class="hint">This is your checklist for getting game-ready. Tap the circle next to anything you've finished and it saves for you. The Required setup and Kit items are what you need before you can play, and they're what your match-ready score counts. Everything else is there to help you learn the game and get to know the team. Anything with a <span class="mstar">★</span> also lights up a stop on your road.</p>
@@ -319,7 +319,7 @@ const TY={setup:["Required setup","ty-s"],kit:["Kit","ty-kit"],know:["Knowledge"
 const tipHtml=t=>{const k=t.indexOf(': ');return k>0&&k<40?`<b>${esc(t.slice(0,k))}</b> ${esc(t.slice(k+2))}`:esc(t)};
 
 // The six stops on the road, tied to permanent item ids.
-const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Get CIPP'd","$100<span class=req>Required to play</span>",["cipp"]],["Buy your rugby kit","cleats and mouthguard",["cleats","mouthguard"]],["Pay dues","$225",["dues"]],["First match","Become a Knight",["firstmatch"]]];
+const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Pay dues","$225",["dues"]],["Buy match essentials","cleats and mouthguard",["cleats","mouthguard"]],["Get CIPP'd","$100",["cipp"]],["First match","Become a Knight",["firstmatch"]]];
 
 // ---------- board (Who's who) ----------
 const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
@@ -359,7 +359,7 @@ async function startPlayer(){
 function openPlayer(d){
  P=d;setNav('<button class="lnk" id="out" type="button">Not you? Sign out</button>');
  $('out').onclick=()=>{localStorage.removeItem(PKEY);me=null;$('code').value='';$('name').value='';$('email').value='';showStart()};
- const parts=d.player.name.split(/\s+/);$('cardName').textContent=parts.length>1?parts[0]+' '+parts[parts.length-1][0].toUpperCase()+'.':parts[0];
+ const parts=d.player.name.split(/\s+/);$('hiName').textContent=parts[0];$('cardName').textContent=parts.length>1?parts[0]+' '+parts[parts.length-1][0].toUpperCase()+'.':parts[0];
  $('classHead').textContent=`Class of 2027 · ${d.classmates.length} player${d.classmates.length==1?'':'s'}`;
  $('mates').innerHTML=d.classmates.map(m=>`<div class="mate ${m.knight?'k':''}"><div class="av">${esc(ini(m.name))}</div><b>${esc(m.name)}</b><div class="sub">${m.knight?'Knight':'Squire'}</div></div>`).join('');
  refresh();show('player');
