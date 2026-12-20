@@ -87,6 +87,8 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .node b{display:block;color:#fff;font-size:13px}
 .node.fin .dot{width:54px;height:54px;margin-top:-6px;border-color:var(--gold);background:var(--navy);box-shadow:0 0 0 4px #FEC52633,0 0 18px #FEC52666}
 .node.fin .dot img{width:30px}
+.node.fin:not(.got) .dot{animation:finglow 2.6s ease-in-out infinite}
+@keyframes finglow{0%,100%{box-shadow:0 0 0 4px #FEC52633,0 0 14px #FEC52655}50%{box-shadow:0 0 0 7px #FEC52640,0 0 30px #FEC526aa}}
 .node.fin b{color:var(--gold)}
 .ranks{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-top:6px}
 .class{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -209,10 +211,10 @@ dialog h2{margin-top:0}
    <div class="bar"><i id="bar" style="width:0%"></i></div><div class="ranks"><span id="pct2"></span><span class="gold">Knight</span></div></div>
  </div>
  <h2>Your road to the first match</h2>
- <p class="hint">This is the recommended order, but you can finish them in any order. Each stop lights up when it's done. Save getting CIPP'd for last, right before your first match. In your to-dos, milestones are marked with a <span class="mstar">★</span>.</p>
+ <p class="hint">Welcome to the Gotham Knights Rugby Club! We built this onboarding app just for you, the Class of 2027, to guide you from your first practice to your first match. Each stop lights up as you finish it, and you can do them in any order. When you get to first match, you're officially a Gotham Knight.</p>
  <div class="track" id="track"></div>
  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="pPath">My to-dos</button><button role="tab" aria-selected="false" data-p="pClass">My class</button><button role="tab" aria-selected="false" data-p="pWho">Who's who</button></div>
- <div class="pane on" id="pPath"><h2>Your to-dos</h2><p class="hint">Required setup and Kit get you ready to play. Skills, Knowledge, and Community items are recommended to help you learn the game and feel at home. <span class="mstar">★</span> marks a milestone: finishing it lights up a stop on your road. Match-ready counts the required items.</p>
+ <div class="pane on" id="pPath"><h2>Your to-dos</h2><p class="hint">This is your checklist for getting game-ready. Tap the circle next to anything you've finished and it saves for you. The Required setup and Kit items are what you need before you can play, and they're what your match-ready score counts. Everything else is there to help you learn the game and get to know the team. Anything with a <span class="mstar">★</span> also lights up a stop on your road.</p>
  <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="req" aria-pressed="false">Required setup</button><button data-f="kit" aria-pressed="false">Kit</button><button data-f="skill" aria-pressed="false">Skills</button><button data-f="know" aria-pressed="false">Knowledge</button><button data-f="connect" aria-pressed="false">Community</button></div>
  <div class="panel" id="list"></div><p class="note">Quizzes are paused for now and can come back later.</p></div>
  <div class="pane" id="pClass"><h2 id="classHead">Class of 2027</h2><p class="sub">Everyone who has signed up this year. Say hi in the Class of 2027 WhatsApp chat.</p><div class="class" id="mates"></div></div>
@@ -317,7 +319,7 @@ const TY={setup:["Required setup","ty-s"],kit:["Kit","ty-kit"],know:["Knowledge"
 const tipHtml=t=>{const k=t.indexOf(': ');return k>0&&k<40?`<b>${esc(t.slice(0,k))}</b> ${esc(t.slice(k+2))}`:esc(t)};
 
 // The six stops on the road, tied to permanent item ids.
-const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Buy your rugby kit","cleats and mouthguard",["cleats","mouthguard"]],["Pay dues","$225",["dues"]],["Get CIPP'd","$100<span class=req>Required to play</span>",["cipp"]],["First match","Become a Knight",["firstmatch"]]];
+const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Get CIPP'd","$100<span class=req>Required to play</span>",["cipp"]],["Buy your rugby kit","cleats and mouthguard",["cleats","mouthguard"]],["Pay dues","$225",["dues"]],["First match","Become a Knight",["firstmatch"]]];
 
 // ---------- board (Who's who) ----------
 const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
