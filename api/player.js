@@ -20,9 +20,9 @@ export const POST = handle(async (request) => {
     rows = await sql`
       INSERT INTO players (email, name) VALUES (${email}, ${name})
       ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name
-      RETURNING email, name`;
+      RETURNING email, name, created_at`;
   } else {
-    rows = await sql`SELECT email, name FROM players WHERE email = ${email}`;
+    rows = await sql`SELECT email, name, created_at FROM players WHERE email = ${email}`;
     if (!rows.length) throw new HttpError(404, "We couldn't find you. Please sign up again.");
   }
   return json(await playerBundle(rows[0]));

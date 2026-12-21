@@ -140,6 +140,9 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .node{z-index:1}
 @media(max-width:520px){.track .seg{top:21px}}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
+.hi{font-size:20px;font-weight:600;color:var(--gold);margin:0 0 4px}
+.lede{font-size:17px;margin:14px 0 0;max-width:560px}
+.lede.wide{max-width:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---- added for the live app ---- */
 [hidden]{display:none!important}
@@ -177,7 +180,7 @@ dialog h2{margin-top:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
 </style></head><body>
 <div class="pride"></div>
-<header><b>GOTHAM KNIGHTS RFC</b><span class="sub">Class of 2027</span><nav id="nav" aria-label="Account"></nav></header>
+<header><b>GOTHAM KNIGHTS RFC</b><nav id="nav" aria-label="Account"></nav></header>
 <main>
 
 <div class="loading" id="loading" role="status">Loading…</div>
@@ -204,19 +207,20 @@ dialog h2{margin-top:0}
  <div class="tabs" role="tablist" style="margin-top:0"><button role="tab" aria-selected="true" data-p="pHome">Home</button><button role="tab" aria-selected="false" data-p="pPath">My to-dos</button><button role="tab" aria-selected="false" data-p="pWho">Who's who</button></div>
  <div class="pane on" id="pHome">
  <div class="hero" style="margin-top:20px">
-  <div class="holo" id="card" tabindex="0"><img class="crest" src="crest.png" alt="Gotham Knights crest"><span class="club">GOTHAM KNIGHTS RFC · CLASS OF 2027</span><div><div style="font-weight:600" id="cardName"></div><div class="rk" id="rk">Squire</div></div><div class="meta"><span class="mono" id="pct1"></span><span>Class of 2027</span></div></div>
-  <div><h1 id="head">Squire today. <span class="gold">Knight at your first match.</span></h1>
-   <div class="bar"><i id="bar" style="width:0%"></i></div><div class="ranks"><span id="pct2"></span><span class="gold">Knight</span></div></div>
+  <div><p class="hi">Hi <span id="hiName">there</span>,</p><h1 style="font-size:clamp(30px,5vw,46px)">Welcome to the <span class="gold">Gotham Knights!</span></h1>
+   <p class="lede">We are New York's queer and inclusive rugby club, with a vision to break boundaries and create space for all through rugby. We built this onboarding app just for you, a member of the Class of 2027, to guide you from your first practice to your first match. Go at your own pace and tick things off in any order.</p></div>
+  <div class="holo" id="card" tabindex="0" style="max-width:420px;width:100%;justify-self:center"><img class="crest" src="crest.png" alt="Gotham Knights crest"><span class="club">CLASS OF 2027</span><div><div style="font-weight:600" id="cardName"></div><div class="rk" id="rk">Squire</div></div><div class="meta"><span class="mono" id="pct1"></span><span id="joined"></span></div></div>
  </div>
- <h2>Your road to the first match</h2>
- <p class="hint">Hi <span id="hiName">there</span>, welcome to the Gotham Knights Rugby Club! This onboarding app will guide you, a member of the Class of 2027, from your first practice to first match. Each stop lights up as you finish it, and you can do them in any order. When you get to first match, you're officially a Gotham Knight.</p>
+ <h2>Milestones toward your first match</h2>
+ <p class="hint">These are the big moments on your way. Each one lights up when you tick it off in your to-dos.</p>
  <div class="track" id="track"></div>
- <button class="btn" type="button" id="toTodos" style="margin-top:22px">See my to-dos</button>
+ <p class="hint" style="margin:22px 0 0">While the milestones are the highlights, your to-dos are the full checklist to get you game-ready.</p>
+ <button class="btn" type="button" id="toTodos" style="margin-top:12px">See all my to-dos</button>
  </div>
- <div class="pane" id="pPath"><h2>Your to-dos</h2><p class="hint">This is your checklist for getting game-ready. Tap the circle next to anything you've finished and it saves for you. The Required setup and Kit items are what you need before you can play, and they're what your match-ready score counts. Everything else is there to help you learn the game and get to know the team. Anything with a <span class="mstar">★</span> also lights up a stop on your road.</p>
- <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="req" aria-pressed="false">Required setup</button><button data-f="kit" aria-pressed="false">Kit</button><button data-f="skill" aria-pressed="false">Skills</button><button data-f="know" aria-pressed="false">Knowledge</button><button data-f="connect" aria-pressed="false">Community</button></div>
- <div class="panel" id="list"></div><p class="note">Quizzes are paused for now and can come back later.</p></div>
- <div class="pane" id="pWho"><h2>2027 board</h2><div class="who2" id="board"></div></div>
+ <div class="pane" id="pPath"><h2>Your to-dos</h2><p class="hint">Tap the circle next to anything you've finished, and it saves for you. Required setup items are what you need before you can play, and they count toward your match-ready score. Anything with a <span class="mstar">★</span> is a milestone.</p>
+ <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="req" aria-pressed="false">Required setup</button><button data-f="skill" aria-pressed="false">Skills</button><button data-f="know" aria-pressed="false">Knowledge</button><button data-f="connect" aria-pressed="false">Community</button></div>
+ <div class="panel" id="list"></div></div>
+ <div class="pane" id="pWho"><h2>2027 board</h2><p class="hint">These are the volunteers who run Gotham this season. Have a question? Reach out to the person whose role fits, or ask in the Class of 2027 WhatsApp chat.</p><div class="who2" id="board"></div></div>
 </section>
 
 <!-- Leader sign-in -->
@@ -263,7 +267,7 @@ dialog h2{margin-top:0}
   </div>
  </div>
  <div class="pane" id="lEdit">
-  <p class="hint" style="margin-top:14px">Changes show up for players the next time they open the app. Rewording keeps everyone's ticks. Hiding takes an item off players' lists but keeps their past ticks; you can show it again any time. The stops on "Your road" are tied to first practice, social, cleats, mouthguard, dues, CIPP and first match, so reword those freely rather than replacing them.</p>
+  <p class="hint" style="margin-top:14px">Changes show up for players the next time they open the app. Rewording keeps everyone's ticks. Hiding takes an item off players' lists but keeps their past ticks; you can show it again any time. The milestones on Home are tied to first practice, social, cleats, mouthguard, dues, CIPP, and first match, so reword those freely rather than replacing them.</p>
   <div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn" type="button" id="addTask">Add a to-do</button><button class="btn ghost" type="button" id="addTip">Add a tip</button></div>
   <div class="panel" id="edList"></div>
  </div>
@@ -277,7 +281,7 @@ dialog h2{margin-top:0}
   <label>Phase<input type="text" id="fPhase" list="phaseList" maxlength="80" required></label>
   <datalist id="phaseList"></datalist>
   <label>Category<select id="fCat">
-   <option value="setup">Required setup</option><option value="kit">Kit</option><option value="skill">Skills</option>
+   <option value="setup">Required setup</option><option value="skill">Skills</option>
    <option value="know">Knowledge</option><option value="connect">Community</option><option value="match">Finish line</option>
   </select></label>
   <div id="taskOnly" class="form" style="margin:0">
@@ -316,11 +320,11 @@ const byPhase=items=>{const m=new Map();for(const i of items){if(!m.has(i.phase)
 const TY={setup:["Required setup","ty-s"],kit:["Kit","ty-kit"],know:["Knowledge","ty-l"],skill:["Skills","ty-k"],connect:["Community","ty-c"],match:["Finish line","ty-m"]};
 const tipHtml=t=>{const k=t.indexOf(': ');return k>0&&k<40?`<b>${esc(t.slice(0,k))}</b> ${esc(t.slice(k+2))}`:esc(t)};
 
-// The six stops on the road, tied to permanent item ids.
-const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Pay dues","$225",["dues"]],["Buy match essentials","cleats and mouthguard",["cleats","mouthguard"]],["Get CIPP'd","$100",["cipp"]],["First match","Become a Knight",["firstmatch"]]];
+// The six milestones on Home, tied to permanent item ids.
+const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Pay dues","rugby membership",["dues"]],["Buy match essentials","cleats and mouthguard",["cleats","mouthguard"]],["Get CIPP'd","rugby insurance",["cipp"]],["First match","Become a Knight",["firstmatch"]]];
 
 // ---------- board (Who's who) ----------
-const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
+const BOARD=[["Kevin Tallon","President","Leads the club and the board"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
 $('board').innerHTML=BOARD.map(p=>`<div class="lead"><div class="av">${ini(p[0])}</div><div><b>${esc(p[0])}</b><div class="role">${esc(p[1])}</div>${p[2]?`<div class="sub">${esc(p[2])}</div>`:''}</div></div>`).join('');
 
 // =====================================================================
@@ -359,6 +363,7 @@ async function startPlayer(){
 function openPlayer(d){
  P=d;setNav('<button class="lnk" id="out" type="button">Not you? Sign out</button>');
  $('out').onclick=()=>{localStorage.removeItem(PKEY);me=null;$('code').value='';codeFromLink(false);$('name').value='';$('email').value='';showStart()};
+ $('joined').textContent='Joined '+new Date(d.player.created_at||Date.now()).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
  const parts=d.player.name.split(/\s+/);$('hiName').textContent=parts[0];$('cardName').textContent=parts.length>1?parts[0]+' '+parts[parts.length-1][0].toUpperCase()+'.':parts[0];
  refresh();show('player');
 }
@@ -384,8 +389,7 @@ function refresh(){
  const ms=STOPS.map(s=>[s[0],s[1],s[2].every(done)]);
  $('track').innerHTML=ms.slice(0,-1).map((m,k)=>m[2]&&ms[k+1][2]?`<div class="seg" style="left:${((k+.5)*100/6).toFixed(2)}%;width:${(100/6).toFixed(2)}%"></div>`:'').join('')+ms.map((m,k)=>k==ms.length-1?'<div class="node fin'+(m[2]?' got':'')+'"><div class="dot"><img src="crest.png" alt=""></div><b>'+m[0]+'</b>'+m[1]+'</div>':`<div class="node ${m[2]?'got':''}"><div class="dot">${m[2]?'✓':''}</div><b>${m[0]}</b>${m[1]}</div>`).join('');
  const rq=P.items.filter(t=>t.kind=='task'&&t.required),pc=rq.length?Math.round(100*rq.filter(t=>done(t.id)).length/rq.length):0,kn=done('firstmatch'),rank=kn?'Knight':'Squire';
- $('pct1').textContent=pc+'% match-ready';$('pct2').textContent=rank+' · '+pc+'% match-ready';$('bar').style.width=pc+'%';$('rk').textContent=rank;
- $('head').innerHTML=kn?'You\'re a <span class="gold">Gotham Knight.</span>':'Squire today. <span class="gold">Knight at your first match.</span>';
+ $('pct1').textContent=pc+'% match-ready';$('rk').textContent=rank;
  draw(cur);
 }
 const c=$('card');
