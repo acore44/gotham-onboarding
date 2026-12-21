@@ -2,8 +2,10 @@
 
 Gotham Knights RFC new-player onboarding app.
 
-- **Players** open the site, enter the class code, then their name and email.
-  Their phone remembers them. They tick off to-dos on their road to a first match.
+- **Players** open the site and enter the class code, their name and their email
+  on one screen (or just name and email, from a link with the code in it). Their
+  phone remembers them. Tabs: **Home** (a welcome, their card and milestones toward a first match),
+  **My to-dos** (the checklist) and **Who's who** (the board).
 - **Leaders** go to the site address with `#leaders` on the end (or tap
   "Leader sign-in") and enter their **@gkrfc.com** email. They see the class
   tracker, who needs a nudge, a CSV download and a to-do editor.
@@ -30,6 +32,10 @@ Gotham Knights RFC new-player onboarding app.
 |---|---|---|
 | `DATABASE_URL` | Neon connection string | Added automatically when you connect Neon |
 | `CLASS_CODE` | The code you give new players, e.g. `KNIGHTS27` (capitals don't matter) | You |
+
+**Sign-up link:** share the site address with the code on the end, e.g.
+`https://your-site.vercel.app/?code=KNIGHTS27`, in the class WhatsApp. The code
+fills itself in, so new players only type their name and email.
 
 Change `CLASS_CODE` each season: players on the old code are asked to sign up again
 (with the same email, their ticks are still there).

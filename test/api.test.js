@@ -45,8 +45,10 @@ test('player sign-up, return visit, tick and untick', async () => {
   let r = await post(player.POST, { code: 'Knights27', name: '  Sam   Taylor ', email: 'Sam@Example.com' });
   assert.equal(r.status, 200);
   let b = await r.json();
-  assert.deepEqual(b.player, { name: 'Sam Taylor', email: 'sam@example.com' });
-  assert.equal(b.items.length, 23);
+  assert.equal(b.player.name, 'Sam Taylor');
+  assert.equal(b.player.email, 'sam@example.com');
+  assert.ok(!Number.isNaN(new Date(b.player.created_at).getTime()), 'sign-up date is returned');
+  assert.equal(b.items.length, 25);
   assert.deepEqual(b.ticks, {});
   assert.deepEqual(b.classmates, [{ name: 'Sam T.', knight: false }]);
 
