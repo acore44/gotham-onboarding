@@ -20,7 +20,14 @@ export const POST = handle(async (request) => {
     rows = await sql`
       INSERT INTO players (email, name) VALUES (${email}, ${name})
       ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name
-      RETURNING email, name, created_at`;
+      RETURNING email, name, created_at, (xmax = 0) AS is_new`;
+    // New players have already been to a practice by the time they get the
+    // class code, so "Come to your first practice" starts ticked for them.
+    if (rows[0].is_new) {
+      await sql`INSERT INTO progress (player_email, item_id)
+                SELECT ${email}, id FROM items WHERE id = 'practice'
+                ON CONFLICT (player_email, item_id) DO NOTHING`;
+    }
   } else {
     rows = await sql`SELECT email, name, created_at FROM players WHERE email = ${email}`;
     if (!rows.length) throw new HttpError(404, "We couldn't find you. Please sign up again.");

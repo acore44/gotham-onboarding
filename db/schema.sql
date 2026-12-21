@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS progress (
 
 -- Starting list: the to-dos from the design preview.
 INSERT INTO items (id, position, kind, phase, text, category, required, milestone, link1_url, link1_label, link2_url, link2_label) VALUES
-('practice',   10, 'task', 'Phase 1 · Getting oriented', 'Come to your first practice', 'skill', false, true, NULL, NULL, NULL, NULL),
+('practice',   10, 'task', 'Phase 1 · Getting oriented', 'Come to your first practice', 'skill', true, true, NULL, NULL, NULL, NULL),
 ('waiver',     20, 'task', 'Phase 1 · Getting oriented', 'Complete the club waiver', 'setup', true, false, NULL, NULL, NULL, NULL),
 ('whatsapp',   30, 'task', 'Phase 1 · Getting oriented', 'Add your photo and name to your WhatsApp profile', 'connect', false, false, NULL, NULL, NULL, NULL),
 ('sportsyou',  40, 'task', 'Phase 1 · Getting oriented', 'Create a SportsYou account (Team code: TQ38-VSCW)', 'setup', true, false, 'https://sportsyou.com/', 'Open', NULL, NULL),

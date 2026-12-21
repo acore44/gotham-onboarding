@@ -49,6 +49,11 @@ test('player sign-up, return visit, tick and untick', async () => {
   assert.equal(b.player.email, 'sam@example.com');
   assert.ok(!Number.isNaN(new Date(b.player.created_at).getTime()), 'sign-up date is returned');
   assert.equal(b.items.length, 25);
+  assert.deepEqual(Object.keys(b.ticks), ['practice'], 'first practice starts ticked for new players');
+
+  // Signing up again (same email) keeps their ticks and doesn't re-tick practice.
+  await post(tick.POST, { code: 'Knights27', email: 'sam@example.com', itemId: 'practice', done: false });
+  b = await (await post(player.POST, { code: 'Knights27', name: 'Sam Taylor', email: 'sam@example.com' })).json();
   assert.deepEqual(b.ticks, {});
   assert.deepEqual(b.classmates, [{ name: 'Sam T.', knight: false }]);
 
@@ -98,7 +103,7 @@ test('CSV download', async () => {
   const lines = text.slice(1).trim().split('\r\n');
   assert.equal(lines.length, 3);
   assert.match(lines[0], /^"Name","Email","Joined","Last active","Rank","Match-ready %","Come to your first practice"/);
-  assert.match(lines[1], /^"Sam Taylor","sam@example.com",.*"Knight","14"/);
+  assert.match(lines[1], /^"Sam Taylor","sam@example.com",.*"Knight","13"/);  // 1 of 8 required to-dos
   assert.match(lines[2], /^"'=HYPERLINK\(""x""\)"/, 'formula-looking names are defused');
 });
 
