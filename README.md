@@ -4,8 +4,8 @@ Gotham Knights RFC new-player onboarding app.
 
 - **Players** open the site and enter the class code, their name and their email
   on one screen (or just name and email, from a link with the code in it). Their
-  phone remembers them. Home shows their road, the next few to-dos and who to ask;
-  the To-dos tab has the full checklist.
+  phone remembers them. Tabs: **Home** (their card and road to a first match),
+  **My to-dos** (the checklist) and **Who's who** (the board).
 - **Leaders** go to the site address with `#leaders` on the end (or tap
   "Leader sign-in") and enter their **@gkrfc.com** email. They see the class
   tracker, who needs a nudge, a CSV download and a to-do editor.
