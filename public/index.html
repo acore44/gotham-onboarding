@@ -140,6 +140,8 @@ th{font-size:12px;color:var(--mut);font-weight:600}
 .node{z-index:1}
 @media(max-width:520px){.track .seg{top:21px}}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
+.lede{font-size:17px;margin:16px 0 0;max-width:640px}
+#next .item:first-child{border-top:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---- added for the live app ---- */
 [hidden]{display:none!important}
@@ -187,38 +189,38 @@ dialog h2{margin-top:0}
  <div class="holo"><img class="crest" src="crest.png" alt="Gotham Knights crest"><span class="club">GOTHAM KNIGHTS RFC</span><div><div class="sub" style="color:var(--navy);font-weight:600">Your card is waiting</div><div class="rk">Squire</div></div><div class="meta"><span>Class of 2027</span><span>All bodies, all levels</span></div></div>
  <h1 style="font-size:34px">Welcome to <span class="gold">the pack.</span></h1>
  <p class="sub" style="font-size:16px">Start your path from first practice to first match.</p>
- <form class="form" id="codeForm" novalidate>
-  <label>Class code<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
-  <p class="err" id="codeErr" role="alert"></p>
-  <button class="btn" type="submit">Continue</button>
-  <p class="note" style="margin:0">Your coach or captain will give you the class code.</p>
- </form>
- <form class="form" id="meForm" hidden novalidate>
+ <form class="form" id="meForm" novalidate>
+  <label id="codeWrap">Class code<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required><span class="note" style="margin:0;font-weight:400">Your coach or captain will give you this.</span></label>
+  <p class="note" id="codeFromLink" hidden style="margin:0">Class code added from your link. <button class="lnk" type="button" id="codeEdit" style="padding:0;min-height:0">Change</button></p>
   <label>Your name<input type="text" id="name" autocomplete="name" maxlength="80" required></label>
   <label>Your email<input type="email" id="email" autocomplete="email" required></label>
   <p class="err" id="meErr" role="alert"></p>
   <button class="btn" type="submit">Start my path</button>
-  <p class="note" style="margin:0">Already signed up on another phone? Use the same email and your ticks will be there. This phone will remember you.</p>
+  <p class="note" style="margin:0">You only do this once. This phone will remember you. Signed up on another phone? Use the same email and your ticks will be there.</p>
  </form>
  <p class="note">Coach, captain or board member? <a class="lnk" href="#leaders">Leader sign-in</a></p>
 </div></section>
 
 <!-- Player view -->
 <section class="view" id="player">
- <div class="hero">
-  <div class="holo" id="card" tabindex="0"><img class="crest" src="crest.png" alt="Gotham Knights crest"><span class="club">GOTHAM KNIGHTS RFC · CLASS OF 2027</span><div><div style="font-weight:600" id="cardName"></div><div class="rk" id="rk">Squire</div></div><div class="meta"><span class="mono" id="pct1"></span><span>Class of 2027</span></div></div>
-  <div><h1 id="head">Squire today. <span class="gold">Knight at your first match.</span></h1>
-   <div class="bar"><i id="bar" style="width:0%"></i></div><div class="ranks"><span id="pct2"></span><span class="gold">Knight</span></div></div>
+ <h1 style="font-size:clamp(28px,5vw,40px)">Hi <span class="gold" id="hiName">there</span></h1>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="pHome">Home</button><button role="tab" aria-selected="false" data-p="pPath">To-dos</button></div>
+ <div class="pane on" id="pHome">
+  <p class="lede">Welcome to the Gotham Knights Rugby Club! This app guides you, a member of the Class of 2027, from your first practice to your first match.</p>
+  <h2>Your road to the first match</h2>
+  <p class="hint">Each stop lights up as you finish it. Reach your first match and you're officially a Gotham Knight.</p>
+  <div class="track" id="track"></div>
+  <h2>Do next</h2>
+  <div class="panel" id="next"></div>
+  <button class="lnk" type="button" id="seeAll">See all your to-dos</button>
+  <h2>Who to ask</h2>
+  <div class="who2" id="board"></div>
+  <p class="note">Anything else? Ask in the Class of 2027 WhatsApp chat.</p>
  </div>
- <h2>Your road to the first match</h2>
- <p class="hint">Hi <span id="hiName">there</span>, welcome to the Gotham Knights Rugby Club! This onboarding app will guide you, a member of the Class of 2027, from your first practice to first match. Each stop lights up as you finish it, and you can do them in any order. When you get to first match, you're officially a Gotham Knight.</p>
- <div class="track" id="track"></div>
- <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="pPath">My to-dos</button><button role="tab" aria-selected="false" data-p="pClass">My class</button><button role="tab" aria-selected="false" data-p="pWho">Who's who</button></div>
- <div class="pane on" id="pPath"><h2>Your to-dos</h2><p class="hint">This is your checklist for getting game-ready. Tap the circle next to anything you've finished and it saves for you. The Required setup and Kit items are what you need before you can play, and they're what your match-ready score counts. Everything else is there to help you learn the game and get to know the team. Anything with a <span class="mstar">★</span> also lights up a stop on your road.</p>
- <div class="filters" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="req" aria-pressed="false">Required setup</button><button data-f="kit" aria-pressed="false">Kit</button><button data-f="skill" aria-pressed="false">Skills</button><button data-f="know" aria-pressed="false">Knowledge</button><button data-f="connect" aria-pressed="false">Community</button></div>
- <div class="panel" id="list"></div><p class="note">Quizzes are paused for now and can come back later.</p></div>
- <div class="pane" id="pClass"><h2 id="classHead">Class of 2027</h2><p class="sub">Everyone who has signed up this year. Say hi in the Class of 2027 WhatsApp chat.</p><div class="class" id="mates"></div></div>
- <div class="pane" id="pWho"><h2>2027 board</h2><div class="who2" id="board"></div></div>
+ <div class="pane" id="pPath">
+  <p class="hint" style="margin-top:14px">Tap the circle when you've done something. It saves for you.</p>
+  <div class="panel" id="list"></div>
+ </div>
 </section>
 
 <!-- Leader sign-in -->
@@ -322,29 +324,31 @@ const tipHtml=t=>{const k=t.indexOf(': ');return k>0&&k<40?`<b>${esc(t.slice(0,k
 const STOPS=[["First practice","you showed up!",["practice"]],["Go to a social","social, fundraiser, or community event",["social"]],["Pay dues","$225",["dues"]],["Buy match essentials","cleats and mouthguard",["cleats","mouthguard"]],["Get CIPP'd","$100",["cipp"]],["First match","Become a Knight",["firstmatch"]]];
 
 // ---------- board (Who's who) ----------
-const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"],["Phil Butler","Board member at large",""],["Amani Core","Board member at large",""],["John Martin","Board member at large",""],["James Robinson","Board member at large",""],["Seb Romani","Board member at large",""],["Alex Serrano-Mercado","Board member at large",""]];
+const BOARD=[["Kevin Tallon","President","SportsYou access, big questions"],["Des","Director of Rugby","Everything on the pitch"],["Raman Garcha","Treasurer","Dues and financial help"]];
 $('board').innerHTML=BOARD.map(p=>`<div class="lead"><div class="av">${ini(p[0])}</div><div><b>${esc(p[0])}</b><div class="role">${esc(p[1])}</div>${p[2]?`<div class="sub">${esc(p[2])}</div>`:''}</div></div>`).join('');
 
 // =====================================================================
 // PLAYERS
 // =====================================================================
 const PKEY='gk-player';
-let me=null,P={items:[],ticks:{},classmates:[]},cur='all',opn={0:1,1:1};const pending=new Set();
+let me=null,P={items:[],ticks:{},classmates:[]},opn=null;const pending=new Set();
 const loadMe=()=>{try{return JSON.parse(localStorage.getItem(PKEY))}catch(e){return null}};
 const saveMe=m=>{try{localStorage.setItem(PKEY,JSON.stringify(m))}catch(e){}};
 
+// A link like site.com/?code=KNIGHTS27 fills in the class code for players.
+const linkCode=new URLSearchParams(location.search).get('code')||'';
+const codeFromLink=on=>{$('codeWrap').hidden=on;$('codeFromLink').hidden=!on};
+$('codeEdit').onclick=()=>{codeFromLink(false);$('code').focus()};
 function showStart(msg){
- setNav('');$('codeForm').hidden=false;$('meForm').hidden=true;$('codeErr').textContent=msg||'';show('start');
+ setNav('');$('meErr').textContent=msg||'';
+ if(linkCode&&!$('code').value){$('code').value=linkCode;codeFromLink(true)}
+ show('start');
 }
-$('codeForm').addEventListener('submit',async e=>{e.preventDefault();const code=$('code').value.trim(),b=e.submitter||e.target.querySelector('button');
- if(!code){$('codeErr').textContent='Enter your class code.';return}
- b.disabled=true;const r=await api('/api/player',{body:{code}});b.disabled=false;
- if(!r.ok){$('codeErr').textContent=r.data.error||'Something went wrong.';return}
- $('codeErr').textContent='';$('codeForm').hidden=true;$('meForm').hidden=false;$('name').focus()});
 $('meForm').addEventListener('submit',async e=>{e.preventDefault();const code=$('code').value.trim(),name=$('name').value.trim(),email=$('email').value.trim(),b=e.submitter||e.target.querySelector('button');
+ if(!code){codeFromLink(false);$('meErr').textContent='Enter your class code.';return}
  if(!name||!email){$('meErr').textContent='Enter your name and email.';return}
  b.disabled=true;const r=await api('/api/player',{body:{code,name,email}});b.disabled=false;
- if(r.status==401){showStart(r.data.error);return}
+ if(r.status==401){codeFromLink(false);$('meErr').textContent=r.data.error;$('code').focus();return}
  if(!r.ok){$('meErr').textContent=r.data.error||'Something went wrong.';return}
  $('meErr').textContent='';me={code,email:r.data.player.email};saveMe(me);openPlayer(r.data)});
 
@@ -358,40 +362,40 @@ async function startPlayer(){
 }
 function openPlayer(d){
  P=d;setNav('<button class="lnk" id="out" type="button">Not you? Sign out</button>');
- $('out').onclick=()=>{localStorage.removeItem(PKEY);me=null;$('code').value='';$('name').value='';$('email').value='';showStart()};
- const parts=d.player.name.split(/\s+/);$('hiName').textContent=parts[0];$('cardName').textContent=parts.length>1?parts[0]+' '+parts[parts.length-1][0].toUpperCase()+'.':parts[0];
- $('classHead').textContent=`Class of 2027 · ${d.classmates.length} player${d.classmates.length==1?'':'s'}`;
- $('mates').innerHTML=d.classmates.map(m=>`<div class="mate ${m.knight?'k':''}"><div class="av">${esc(ini(m.name))}</div><b>${esc(m.name)}</b><div class="sub">${m.knight?'Knight':'Squire'}</div></div>`).join('');
+ $('out').onclick=()=>{localStorage.removeItem(PKEY);me=null;$('code').value='';codeFromLink(false);$('name').value='';$('email').value='';showStart()};
+ $('hiName').textContent=d.player.name.split(/\s+/)[0];
  refresh();show('player');
 }
 const done=id=>!!P.ticks[id];
 const L=$('list');
-function draw(f){cur=f;L.querySelectorAll('details.ph').forEach(d=>opn[d.dataset.pi]=d.open?1:0);
- const keep=t=>t.kind=='tip'?(f=='all'||f==t.category):(f=='all'||(f=='req'?t.required:t.category==f));
- L.innerHTML=byPhase(P.items).map(([name,its],pi)=>{const shown=its.filter(keep);if(!shown.length)return'';const al=its.filter(t=>t.kind=='task'),ad=al.filter(t=>done(t.id)).length;
- return `<details class="ph" data-pi="${pi}" ${opn[pi]?'open':''}><summary><b>${esc(name)}</b><span class="sub">${ad} of ${al.length} done</span></summary>`+shown.map(t=>t.kind=='tip'?`<div class="tip">${tipHtml(t.text)}</div>`:
- `<div class="item"><span class="box ${done(t.id)?'x':''}" data-id="${esc(t.id)}" role="checkbox" tabindex="0" aria-checked="${done(t.id)}" aria-label="${esc(t.text)}">${done(t.id)?'✓':''}</span><div style="flex:1">${t.milestone?'<span class="mstar" title="Milestone" aria-label="Milestone">★</span> ':''}${esc(t.text)}<div class="tags"><span class="tag ${(TY[t.category]||TY.know)[1]}">${(TY[t.category]||TY.know)[0]}</span></div></div><div class="links">${t.link1_url?`<a class="go" href="${esc(t.link1_url)}" target="_blank" rel="noopener">${esc(t.link1_label||'Open')}</a>`:''}${t.link2_url?`<a class="go" href="${esc(t.link2_url)}" target="_blank" rel="noopener">${esc(t.link2_label||'Open')}</a>`:''}</div></div>`).join('')+'</details>'}).join('')||'<p class="sub">Nothing in this category yet.</p>'}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.f)});
+const itemHtml=t=>`<div class="item"><span class="box ${done(t.id)?'x':''}" data-id="${esc(t.id)}" role="checkbox" tabindex="0" aria-checked="${done(t.id)}" aria-label="${esc(t.text)}">${done(t.id)?'✓':''}</span><div style="flex:1">${esc(t.text)}</div><div class="links">${t.link1_url?`<a class="go" href="${esc(t.link1_url)}" target="_blank" rel="noopener">${esc(t.link1_label||'Open')}</a>`:''}${t.link2_url?`<a class="go" href="${esc(t.link2_url)}" target="_blank" rel="noopener">${esc(t.link2_label||'Open')}</a>`:''}</div></div>`;
+function draw(){
+ const phases=byPhase(P.items);
+ // First time: open only the first phase that still has something to do.
+ if(!opn){opn={};const k=phases.findIndex(([,its])=>its.some(t=>t.kind=='task'&&!done(t.id)));opn[k<0?0:k]=1}
+ else L.querySelectorAll('details.ph').forEach(d=>opn[d.dataset.pi]=d.open?1:0);
+ const nx=P.items.filter(t=>t.kind=='task'&&!done(t.id)).slice(0,3);
+ $('next').innerHTML=nx.length?nx.map(itemHtml).join(''):'<p class="sub">You\'ve done everything. Welcome to the Knights!</p>';
+ L.innerHTML=phases.map(([name,its],pi)=>{const shown=its;const al=its.filter(t=>t.kind=='task'),ad=al.filter(t=>done(t.id)).length;
+ return `<details class="ph" data-pi="${pi}" ${opn[pi]?'open':''}><summary><b>${esc(name)}</b><span class="sub">${ad} of ${al.length} done</span></summary>`+shown.map(t=>t.kind=='tip'?`<div class="tip">${tipHtml(t.text)}</div>`:itemHtml(t)).join('')+'</details>'}).join('')}
 
 async function tog(b){const id=b.dataset.id;if(pending.has(id))return;const was=done(id);
- pending.add(id);if(was)delete P.ticks[id];else P.ticks[id]=new Date().toISOString();refresh();L.querySelector(`.box[data-id="${CSS.escape(id)}"]`)?.focus();
+ pending.add(id);if(was)delete P.ticks[id];else P.ticks[id]=new Date().toISOString();refresh();refocus(b,id);
  const r=await api('/api/tick',{body:{code:me.code,email:me.email,itemId:id,done:!was}});pending.delete(id);
  if(r.ok)P.ticks=r.data.ticks;else{if(was)P.ticks[id]=1;else delete P.ticks[id];toast(r.data.error||"That didn't save. Try again.");if(r.status==401||r.status==404){localStorage.removeItem(PKEY);return showStart(r.data.error)}}
- refresh();L.querySelector(`.box[data-id="${CSS.escape(id)}"]`)?.focus()}
-L.addEventListener('click',e=>{const b=e.target.closest('.box');if(b)tog(b)});
-L.addEventListener('keydown',e=>{const b=e.target.closest('.box');if(b&&(e.key==' '||e.key=='Enter')){e.preventDefault();tog(b)}});
+ refresh();refocus(b,id)}
+// Keep keyboard focus on the same circle after the list redraws.
+function refocus(b,id){const pane=b.closest('.pane');(pane?.querySelector(`.box[data-id="${CSS.escape(id)}"]`)||pane?.querySelector('.box'))?.focus()}
+const PV=$('player');
+PV.addEventListener('click',e=>{const b=e.target.closest('.box');if(b)tog(b)});
+$('seeAll').onclick=()=>document.querySelector('[data-p=pPath]').click();
+PV.addEventListener('keydown',e=>{const b=e.target.closest('.box');if(b&&(e.key==' '||e.key=='Enter')){e.preventDefault();tog(b)}});
 
 function refresh(){
  const ms=STOPS.map(s=>[s[0],s[1],s[2].every(done)]);
  $('track').innerHTML=ms.slice(0,-1).map((m,k)=>m[2]&&ms[k+1][2]?`<div class="seg" style="left:${((k+.5)*100/6).toFixed(2)}%;width:${(100/6).toFixed(2)}%"></div>`:'').join('')+ms.map((m,k)=>k==ms.length-1?'<div class="node fin'+(m[2]?' got':'')+'"><div class="dot"><img src="crest.png" alt=""></div><b>'+m[0]+'</b>'+m[1]+'</div>':`<div class="node ${m[2]?'got':''}"><div class="dot">${m[2]?'✓':''}</div><b>${m[0]}</b>${m[1]}</div>`).join('');
- const rq=P.items.filter(t=>t.kind=='task'&&t.required),pc=rq.length?Math.round(100*rq.filter(t=>done(t.id)).length/rq.length):0,kn=done('firstmatch'),rank=kn?'Knight':'Squire';
- $('pct1').textContent=pc+'% match-ready';$('pct2').textContent=rank+' · '+pc+'% match-ready';$('bar').style.width=pc+'%';$('rk').textContent=rank;
- $('head').innerHTML=kn?'You\'re a <span class="gold">Gotham Knight.</span>':'Squire today. <span class="gold">Knight at your first match.</span>';
- draw(cur);
+ draw();
 }
-const c=$('card');
-c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')});
-c.addEventListener('pointerleave',()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')});
 
 // =====================================================================
 // LEADERS
